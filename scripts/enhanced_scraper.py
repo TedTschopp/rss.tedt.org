@@ -22,7 +22,6 @@ import random
 import time
 import re
 from typing import Callable
-from dateutil import parser as date_parser
 try:
     from playwright.sync_api import sync_playwright, TimeoutError as PlaywrightTimeoutError
 except Exception:
@@ -34,10 +33,12 @@ except Exception:
 try:
     from scripts.config import *
     from scripts.feed_generator import MultiFeedGenerator
+    from scripts.feed_parser import parse_feed_date, parse_feed_items
     from scripts.gai_briefings import supplement_rows
 except ModuleNotFoundError:
     from config import *
     from feed_generator import MultiFeedGenerator
+    from feed_parser import parse_feed_date, parse_feed_items
     from gai_briefings import supplement_rows
 
 try:
@@ -1063,25 +1064,19 @@ def fetch_rss(url, policy, cache):
                 return []
             if status >= 400:
                 raise RuntimeError(f"HTTP {status}")
-            # Update caching headers
+            items = [
+                {
+                    'title': entry['title'].strip(),
+                    'link': entry['url'].strip(),
+                    'description': entry['summary'].strip(),
+                    'pubDate': entry['published'].strip(),
+                }
+                for entry in parse_feed_items(resp.content)
+            ]
             if 'ETag' in resp.headers:
                 src_meta['etag'] = resp.headers['ETag']
             if 'Last-Modified' in resp.headers:
                 src_meta['last_modified'] = resp.headers['Last-Modified']
-            content = resp.content
-            root = ET.fromstring(content)
-            channel = root.find('channel') or root
-            items = []
-            for item in channel.findall('.//item'):
-                def _text(tag):
-                    el = item.find(tag)
-                    return el.text.strip() if el is not None and el.text else ''
-                items.append({
-                    'title': _text('title'),
-                    'link': _text('link'),
-                    'description': _text('description') or _text('summary'),
-                    'pubDate': _text('pubDate')
-                })
             # Success bookkeeping
             src_meta['consecutive_failures'] = 0
             src_meta['last_status'] = status
@@ -1127,16 +1122,8 @@ def fetch_rss(url, policy, cache):
     logger.error(f"All attempts failed for {url}: {last_err}")
     return []
 
-def parse_pub_date(date_str):
-    if not date_str:
-        return None
-    try:
-        return date_parser.parse(date_str)
-    except Exception:
-        return None
-
 def normalize_aggregated_sources(raw_sources):
-    """Normalize aggregated feed sources to a list of {url, category} objects.
+    """Normalize feed URLs, categories and optional publisher names.
 
     Backward compatible with legacy list[str] source format.
     """
@@ -1159,7 +1146,10 @@ def normalize_aggregated_sources(raw_sources):
             category = str(category_value).strip() if category_value is not None else None
             if category == '':
                 category = None
-            normalized.append({'url': url, 'category': category})
+            source = {'url': url, 'category': category}
+            if src.get('name'):
+                source['name'] = str(src['name']).strip()
+            normalized.append(source)
             continue
 
         logger.warning(f"Skipping unsupported aggregated source entry: {src}")
@@ -1258,12 +1248,12 @@ def aggregate_external_feeds(cfg):
             'last_status': meta.get('last_status'),
             'classification': classification
         })
-        src_host = urlparse(src_url).hostname or 'source'
-        attribution = f"Source: {src_host}"
+        source_name = src.get('name') or urlparse(src_url).hostname or 'source'
+        attribution = f"Source: {source_name}"
         if src_category:
             attribution += f" | Category: {src_category}"
         for it in items:
-            dt = parse_pub_date(it.get('pubDate')) or datetime.now(timezone.utc)
+            dt = parse_feed_date(it.get('pubDate', '')) or datetime.now(timezone.utc)
             guid_basis = f"{it.get('title')}|{it.get('link')}|{dt.isoformat()}"
             guid = hashlib.md5(guid_basis.encode()).hexdigest()
             title_text = it.get('title') or 'Untitled'
