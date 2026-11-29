@@ -187,6 +187,7 @@ permalink: /top-stories-manager/
             type: String(safeSource.type || 'rss').trim() || 'rss',
             name: String(safeSource.name || sourceId).trim() || sourceId,
             url: String(safeSource.url || '').trim(),
+            ...(safeSource.feedly_fallback === true ? {feedly_fallback: true} : {}),
             category: String(safeSource.category || safeSource.type || 'rss').trim() || 'rss',
             authority_weight: toNumber(safeSource.authority_weight, 0.5),
             enabled: safeSource.enabled !== false
@@ -235,6 +236,7 @@ permalink: /top-stories-manager/
                 type: String(source.type || 'rss').trim() || 'rss',
                 name: String(source.name || '').trim(),
                 url: String(source.url || '').trim(),
+                ...(source.feedly_fallback === true ? {feedly_fallback: true} : {}),
                 authority_weight: toNumber(source.authority_weight, 0.5),
                 category: String(source.category || source.type || 'rss').trim() || 'rss',
                 enabled: source.enabled !== false

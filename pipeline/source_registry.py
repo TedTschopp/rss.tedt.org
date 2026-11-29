@@ -32,6 +32,7 @@ def _from_sources_yaml(path: str) -> list[dict]:
                 "category": source.get("category", source.get("type", "rss")),
                 "authority_weight": float(source.get("authority_weight", 0.5)),
                 "enabled": source.get("enabled", True),
+                **({"feedly_fallback": True} if source.get("feedly_fallback") is True else {}),
             }
         )
 
@@ -85,17 +86,22 @@ def _from_jekyll_config(path: str) -> list[dict]:
             continue
         if feed.get("enabled") is False:
             continue
-        for feed_url in feed.get("sources", []):
+        for source in feed.get("sources", []):
+            options = source if isinstance(source, dict) else {"url": source}
+            feed_url = options.get("url")
+            if not isinstance(feed_url, str) or not feed_url.strip():
+                continue
             source_id = stable_id("rss", feed_url)
             sources.append(
                 {
                     "id": source_id,
                     "type": "rss",
-                    "name": feed.get("name", source_id),
+                    "name": options.get("name") or feed.get("name", source_id),
                     "url": feed_url,
                     "category": feed.get("key", "rss"),
                     "authority_weight": 0.55,
                     "enabled": True,
+                    **({"feedly_fallback": True} if options.get("feedly_fallback") is True else {}),
                 }
             )
 
