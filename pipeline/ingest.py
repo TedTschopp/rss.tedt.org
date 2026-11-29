@@ -3,10 +3,11 @@ import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 from pathlib import Path
-import xml.etree.ElementTree as ET
 from typing import Any, cast
 
 import requests
+
+from scripts.feed_parser import parse_feed_items
 
 from .constants import DEFAULT_PIPELINE_CONFIG
 from .text_utils import normalize_text, parse_datetime, to_iso
@@ -45,52 +46,10 @@ def _classify_error(status_code: int | None, error_text: str | None) -> str:
 
 
 def _parse_rss_items(xml_text: str) -> list[dict[str, Any]]:
-    items: list[dict[str, Any]] = []
-    root = ET.fromstring(xml_text)
-
-    channels = root.findall(".//channel")
-    if channels:
-        for node in root.findall(".//item"):
-            items.append(
-                {
-                    "title": normalize_text(node.findtext("title", "")),
-                    "url": normalize_text(node.findtext("link", "")),
-                    "summary": normalize_text(node.findtext("description", "")),
-                    "published": node.findtext("pubDate", "") or node.findtext("published", "") or "",
-                    "author": normalize_text(node.findtext("author", "")),
-                    "categories": [c.text for c in node.findall("category") if c.text],
-                    "raw_type": "rss",
-                }
-            )
-        return items
-
-    for node in root.findall(".//{http://www.w3.org/2005/Atom}entry"):
-        link = ""
-        for link_node in node.findall("{http://www.w3.org/2005/Atom}link"):
-            href = link_node.attrib.get("href")
-            rel = link_node.attrib.get("rel", "alternate")
-            if href and rel == "alternate":
-                link = href
-                break
-        if not link:
-            id_node = node.findtext("{http://www.w3.org/2005/Atom}id", "")
-            link = id_node
-
-        items.append(
-            {
-                "title": normalize_text(node.findtext("{http://www.w3.org/2005/Atom}title", "")),
-                "url": normalize_text(link),
-                "summary": normalize_text(
-                    node.findtext("{http://www.w3.org/2005/Atom}summary", "")
-                    or node.findtext("{http://www.w3.org/2005/Atom}content", "")
-                ),
-                "published": node.findtext("{http://www.w3.org/2005/Atom}published", "")
-                or node.findtext("{http://www.w3.org/2005/Atom}updated", ""),
-                "author": normalize_text(node.findtext("{http://www.w3.org/2005/Atom}author/{http://www.w3.org/2005/Atom}name", "")),
-                "categories": [],
-                "raw_type": "atom",
-            }
-        )
+    items = parse_feed_items(xml_text)
+    for item in items:
+        for field in ("title", "url", "summary", "author"):
+            item[field] = normalize_text(item[field])
     return items
 
 

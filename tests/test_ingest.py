@@ -3,6 +3,8 @@ import tempfile
 from unittest.mock import patch
 
 from pipeline.ingest import run_ingestion
+from scripts.enhanced_scraper import fetch_rss
+from scripts.feed_parser import parse_feed_date, parse_feed_items
 
 
 RSS_BODY = """<?xml version="1.0" encoding="UTF-8"?>
@@ -49,6 +51,26 @@ class CookiePreflightSession:
 
 
 class IngestTests(unittest.TestCase):
+    def test_broad_ai_reads_atom_entries_with_alternate_links(self):
+        atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
+          <title>Business Insider story</title><id>urn:example:article</id>
+          <link rel="self" href="https://example.com/api/item"/>
+          <link rel="alternate" href="https://example.com/story"/>
+          <updated>2020-11-20T15:00:00Z</updated><content>A summary</content>
+        </entry></feed>"""
+        with patch("scripts.enhanced_scraper.polite_delay"), patch("scripts.enhanced_scraper.requests.Session") as session:
+            response = session.return_value.get.return_value
+            response.status_code, response.content, response.headers = 200, atom, {}
+            entries = fetch_rss("https://example.com/feed", {"retry_attempts": 1}, {})
+        self.assertEqual(entries, [{"title": "Business Insider story", "link": "https://example.com/story",
+                                    "description": "A summary", "pubDate": "2020-11-20T15:00:00Z"}])
+
+    def test_rss_dates_handle_us_time_zones_and_future_placeholders(self):
+        body = RSS_BODY.replace("</channel>", """<item><title>Unpublished</title>
+          <pubDate>Fri, 01 Jan 9999 00:00:00 +0000</pubDate></item></channel>""")
+        self.assertEqual([item["title"] for item in parse_feed_items(body)], ["Example Item"])
+        self.assertEqual(parse_feed_date("Tue, 17 Nov 2026 09:00:00 EST").isoformat(), "2026-11-17T09:00:00-05:00")
+
     def test_ingestion_retries_after_cookie_preflight_on_403(self):
         session = CookiePreflightSession()
         source = {
