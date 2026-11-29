@@ -8,6 +8,7 @@ from typing import Any, cast
 import requests
 
 from scripts.feed_parser import parse_feed_items
+from scripts.feed_syndication import get_feed_response, parse_feedly_items
 
 from .constants import DEFAULT_PIPELINE_CONFIG
 from .text_utils import normalize_text, parse_datetime, to_iso
@@ -46,7 +47,10 @@ def _classify_error(status_code: int | None, error_text: str | None) -> str:
 
 
 def _parse_rss_items(xml_text: str) -> list[dict[str, Any]]:
-    items = parse_feed_items(xml_text)
+    return _normalize_rss_items(parse_feed_items(xml_text))
+
+
+def _normalize_rss_items(items: list[dict[str, Any]]) -> list[dict[str, Any]]:
     for item in items:
         for field in ("title", "url", "summary", "author"):
             item[field] = normalize_text(item[field])
@@ -170,6 +174,7 @@ def _fetch_source_worker(
     fetched_at = to_iso(datetime.now(timezone.utc))
     status_code = None
     error = ""
+    primary_error = ""
     parsed = []
     raw_items: list[dict[str, Any]] = []
 
@@ -177,7 +182,11 @@ def _fetch_source_worker(
     session.headers.update({"User-Agent": str(cfg.get("user_agent", "rss.tedt.org-pipeline/1.0"))})
 
     try:
-        response = _get_source_response(session, source["url"], timeout, headers)
+        url = source["url"]
+        response, primary_error = get_feed_response(
+            lambda: _get_source_response(session, url, timeout, headers),
+            url, timeout, source.get("feedly_fallback", False),
+        )
         status_code = response.status_code
         response.raise_for_status()
         content_type = (response.headers.get("content-type") or "").lower()
@@ -185,21 +194,25 @@ def _fetch_source_worker(
         if status_code == 304:
             parsed = []
         else:
-            text_body = response.text
-            payload: dict[str, Any] | None = response.json() if "json" in content_type else None
-            parsed = _parse_source_items(source.get("type", "rss"), text_body, payload)
+            if primary_error:
+                parsed = _normalize_rss_items(parse_feedly_items(response.json(), url))
+            else:
+                payload: dict[str, Any] | None = response.json() if "json" in content_type else None
+                parsed = _parse_source_items(source.get("type", "rss"), response.text, payload)
             snapshot: dict[str, Any] = {
                 "source": source,
                 "fetched_at": fetched_at,
                 "item_count": len(parsed),
                 "items": parsed,
+                **({"via": "feedly", "primary_error": primary_error} if primary_error else {}),
             }
             with (raw_daily_dir / f"{source_id}.json").open("w", encoding="utf-8") as handle:
                 json.dump(snapshot, handle, indent=2, ensure_ascii=False)
 
+        keep_publisher_validators = bool(primary_error) or status_code == 304
         state_update = {
-            "etag": response.headers.get("etag"),
-            "last_modified": response.headers.get("last-modified"),
+            "etag": source_state.get("etag") if keep_publisher_validators else response.headers.get("etag"),
+            "last_modified": source_state.get("last_modified") if keep_publisher_validators else response.headers.get("last-modified"),
             "consecutive_failures": 0,
             "last_success_ts": fetched_at,
             "last_status": status_code,
@@ -226,6 +239,7 @@ def _fetch_source_worker(
         "item_count": len(parsed),
         "error": error,
         "error_class": _classify_error(status_code, error),
+        **({"via": "feedly", "primary_error": primary_error} if primary_error else {}),
     }
 
     for item in parsed:

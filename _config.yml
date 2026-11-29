@@ -292,6 +292,8 @@ feeds:
     name: "Business Insider"
     category: "News reporting"
   - url: "https://www.cbc.ca/webfeed/rss/rss-technology"
+    feedly_fallback: true
+    feedly_timezone: America/Toronto  # Match CBC's timestamp offset in the aggregate article GUID.
     name: "CBC News"
     category: "News reporting"
   - url: "https://www.cbsnews.com/latest/rss/technology"
@@ -361,6 +363,7 @@ feeds:
     name: "The Economist"
     category: "News reporting"
   - url: "https://www.theguardian.com/technology/artificialintelligenceai/rss"
+    feedly_fallback: true
     name: "The Guardian"
     category: "News reporting"
   - url: "https://www.theinformation.com/feed"
@@ -406,9 +409,11 @@ feeds:
     name: "Choblin"
     category: "Independent reporting"
   - url: "https://firesidealpha.substack.com/feed"
+    feedly_fallback: true
     name: "Fireside Alpha"
     category: "Independent reporting"
   - url: "https://generativehistory.substack.com/feed"
+    feedly_fallback: true
     name: "Generative History"
     category: "Independent reporting"
   - url: "https://teapawt.org/mark_k/rss"

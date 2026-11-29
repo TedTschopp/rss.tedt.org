@@ -1,10 +1,13 @@
 import unittest
 import tempfile
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+
+import requests
 
 from pipeline.ingest import run_ingestion
 from scripts.enhanced_scraper import fetch_rss
 from scripts.feed_parser import parse_feed_date, parse_feed_items
+from scripts.feed_syndication import parse_feedly_items
 
 
 RSS_BODY = """<?xml version="1.0" encoding="UTF-8"?>
@@ -51,6 +54,46 @@ class CookiePreflightSession:
 
 
 class IngestTests(unittest.TestCase):
+    def test_syndication_preserves_the_source_and_retries_the_publisher_with_its_own_etag(self):
+        url = "https://example.com/feed"
+        stream = "feed/" + url
+        article = {"origin": {"streamId": stream}, "title": "Original story",
+                   "alternate": [{"href": "https://example.com/story"}], "published": 1740000000000}
+        feedly = Mock(status_code=200, headers={"ETag": "index-etag", "content-type": "application/json"})
+        feedly.json.return_value = {"id": stream, "items": [article]}
+        publisher_unchanged = FakeResponse(304)
+        source = {"id": "publisher", "name": "Publisher", "type": "rss", "url": url, "feedly_fallback": True}
+        with tempfile.TemporaryDirectory() as tmp, patch("scripts.feed_syndication.requests.get", return_value=feedly) as index:
+            with patch("pipeline.ingest._get_source_response", side_effect=[FakeResponse(403), publisher_unchanged]) as primary:
+                items, reads, state = run_ingestion([source], {"publisher": {"etag": "publisher-etag"}}, tmp)
+                self.assertEqual((items[0]["source_id"], items[0]["url"]), ("publisher", "https://example.com/story"))
+                self.assertEqual((reads[0]["via"], reads[0]["primary_error"]), ("feedly", "HTTP 403"))
+                _, unchanged, _ = run_ingestion([source], state, tmp)
+                self.assertEqual(unchanged[0]["http_status"], 304)
+                self.assertEqual(primary.call_args.args[-1], {"If-None-Match": "publisher-etag"})
+            cache = {"sources": {url: {"etag": "publisher-etag", "consecutive_failures": 6}}}
+            with patch("scripts.enhanced_scraper.polite_delay"), patch("scripts.enhanced_scraper.requests.Session") as session:
+                session.return_value.get.side_effect = [requests.Timeout(), publisher_unchanged]
+                policy = {"retry_attempts": 1}
+                entries = fetch_rss(url, policy, cache, feedly_fallback=True, feedly_timezone="America/Toronto")
+                self.assertEqual(entries[0]["link"], "https://example.com/story")
+                self.assertTrue(entries[0]["pubDate"].endswith("-05:00"))
+                self.assertEqual(cache["sources"][url]["via"], "feedly")
+                self.assertEqual(cache["sources"][url]["etag"], "publisher-etag")
+                self.assertEqual(fetch_rss(url, policy, cache, feedly_fallback=True), [])
+                self.assertNotIn("via", cache["sources"][url])
+            self.assertEqual(index.call_count, 2)
+            self.assertEqual(index.call_args.kwargs["params"]["streamId"], stream)
+            self.assertNotIn("If-None-Match", index.call_args.kwargs["headers"])
+
+    def test_syndication_requires_articles_from_the_exact_feed(self):
+        url = "https://example.com/rss"
+        another = "feed/https://example.com/other-section"
+        with self.assertRaisesRegex(ValueError, "different publisher stream"):
+            parse_feedly_items({"id": another}, url)
+        with self.assertRaisesRegex(ValueError, "no dated articles"):
+            parse_feedly_items({"id": "feed/" + url, "items": [{"origin": {"streamId": another}}]}, url)
+
     def test_broad_ai_reads_atom_entries_with_alternate_links(self):
         atom = b"""<feed xmlns="http://www.w3.org/2005/Atom"><entry>
           <title>Business Insider story</title><id>urn:example:article</id>

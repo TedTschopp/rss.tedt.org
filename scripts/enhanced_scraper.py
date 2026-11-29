@@ -34,11 +34,13 @@ try:
     from scripts.config import *
     from scripts.feed_generator import MultiFeedGenerator
     from scripts.feed_parser import parse_feed_date, parse_feed_items
+    from scripts.feed_syndication import get_feed_response, parse_feedly_items
     from scripts.gai_briefings import supplement_rows
 except ModuleNotFoundError:
     from config import *
     from feed_generator import MultiFeedGenerator
     from feed_parser import parse_feed_date, parse_feed_items
+    from feed_syndication import get_feed_response, parse_feedly_items
     from gai_briefings import supplement_rows
 
 try:
@@ -1010,12 +1012,14 @@ def polite_delay(policy, domain, cache):
     time.sleep(base_delay)
     domain_times[domain] = time.time()
 
-def fetch_rss(url, policy, cache):
+def fetch_rss(url, policy, cache, *, feedly_fallback=False, feedly_timezone='UTC'):
     """Fetch RSS politely with rotating UA, conditional requests, retries, backoff, and pacing.
 
     Returns list of items (dict) or empty list on failure/304.
     """
     src_meta = cache.setdefault('sources', {}).setdefault(url, {})
+    src_meta.pop('via', None)
+    src_meta.pop('primary_error', None)
     # Failure tracking (persisted in cache file):
     #   consecutive_failures: int
     #   last_status: HTTP status code or 'exception'
@@ -1023,7 +1027,7 @@ def fetch_rss(url, policy, cache):
     #   last_success_ts: epoch seconds of last successful fetch
     # Allow configurable skip threshold (default 5) to avoid wasting time on dead feeds.
     skip_threshold = policy.get('skip_after_failures', 5)
-    if src_meta.get('consecutive_failures', 0) >= skip_threshold and not src_meta.get('recent_success_grace'):
+    if not feedly_fallback and src_meta.get('consecutive_failures', 0) >= skip_threshold and not src_meta.get('recent_success_grace'):
         logger.warning(f"Skipping {url} (consecutive failures >= {skip_threshold})")
         src_meta['skipped'] = True
         src_meta['last_classification'] = 'skipped'
@@ -1054,16 +1058,26 @@ def fetch_rss(url, policy, cache):
     session = requests.Session()
     for attempt in range(1, attempts + 1):
         try:
-            resp = session.get(url, headers=headers, timeout=timeout)
+            resp, primary_error = get_feed_response(
+                lambda: session.get(url, headers=headers, timeout=timeout),
+                url, timeout, feedly_fallback,
+            )
+            if primary_error:
+                src_meta.update(via='feedly', primary_error=primary_error)
+            else:
+                src_meta.pop('via', None)
+                src_meta.pop('primary_error', None)
             status = resp.status_code
             if status == 304:
                 logger.info(f"Not modified (304): {url}")
+                src_meta['consecutive_failures'] = 0
                 src_meta['last_status'] = 304
                 src_meta['last_error'] = None
                 src_meta['last_classification'] = 'not_modified'
                 return []
             if status >= 400:
                 raise RuntimeError(f"HTTP {status}")
+            entries = parse_feedly_items(resp.json(), url, feedly_timezone) if primary_error else parse_feed_items(resp.content)
             items = [
                 {
                     'title': entry['title'].strip(),
@@ -1071,11 +1085,11 @@ def fetch_rss(url, policy, cache):
                     'description': entry['summary'].strip(),
                     'pubDate': entry['published'].strip(),
                 }
-                for entry in parse_feed_items(resp.content)
+                for entry in entries
             ]
-            if 'ETag' in resp.headers:
+            if not primary_error and 'ETag' in resp.headers:
                 src_meta['etag'] = resp.headers['ETag']
-            if 'Last-Modified' in resp.headers:
+            if not primary_error and 'Last-Modified' in resp.headers:
                 src_meta['last_modified'] = resp.headers['Last-Modified']
             # Success bookkeeping
             src_meta['consecutive_failures'] = 0
@@ -1149,6 +1163,10 @@ def normalize_aggregated_sources(raw_sources):
             source = {'url': url, 'category': category}
             if src.get('name'):
                 source['name'] = str(src['name']).strip()
+            if src.get('feedly_fallback') is True:
+                source['feedly_fallback'] = True
+                if src.get('feedly_timezone'):
+                    source['feedly_timezone'] = src['feedly_timezone']
             normalized.append(source)
             continue
 
@@ -1209,7 +1227,8 @@ def aggregate_external_feeds(cfg):
         src_category = src.get('category')
         logger.info(f"Fetching source: {src_url}" + (f" [category: {src_category}]" if src_category else ""))
         pre_failures = cache.get('sources', {}).get(src_url, {}).get('consecutive_failures', 0)
-        items = fetch_rss(src_url, policy, cache)
+        items = fetch_rss(src_url, policy, cache, feedly_fallback=src.get('feedly_fallback', False),
+                          feedly_timezone=src.get('feedly_timezone', 'UTC'))
         meta = cache.get('sources', {}).get(src_url, {})
         if meta.get('skipped'):
             health['skipped'] += 1
@@ -1246,7 +1265,8 @@ def aggregate_external_feeds(cfg):
             'consecutive_failures': meta.get('consecutive_failures', 0),
             'last_error': meta.get('last_error'),
             'last_status': meta.get('last_status'),
-            'classification': classification
+            'classification': classification,
+            **({'via': meta['via'], 'primary_error': meta.get('primary_error')} if meta.get('via') else {}),
         })
         source_name = src.get('name') or urlparse(src_url).hostname or 'source'
         attribution = f"Source: {source_name}"
