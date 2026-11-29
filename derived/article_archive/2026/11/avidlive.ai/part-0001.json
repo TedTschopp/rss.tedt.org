@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://avidlive.ai/llm-math": {
+      "fetched_at": "2026-11-29T02:23:32.368432Z",
+      "markdown": "### 1.1 The BPE merge rule\n\nfrom collections import Counter def bpe_merge_step ( words ) : # words: list of tuples of symbols pairs = Counter ( p for w in words for p in zip ( w , w [ 1 : ] ) ) a , b = max ( pairs , key = pairs . get ) out = [ ] for w in words : i , new = 0 , [ ] while i < len ( w ) : if i < len ( w ) - 1 and ( w [ i ] , w [ i + 1 ] ) == ( a , b ) : new . append ( a + b ) ; i += 2 else : new . append ( w [ i ] ) ; i += 1 out . append ( tuple ( new ) ) return ( a , b ) , out words = [ tuple ( \"low\" ) , tuple ( \"lower\" ) , tuple ( \"lowest\" ) ] pair , words = bpe_merge_step ( words ) print ( pair , words [ 0 ] ) # ('l', 'o') ('lo', 'w')"
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/11/avidlive.ai"
+}
