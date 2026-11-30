@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://quaspar.com/technologies/charavyuha": {
+      "fetched_at": "2026-11-30T06:51:02.089379Z",
+      "markdown": "Open source by Quaspar\n\n# Charavyuha\n\nSecurity at the point of execution.\n\nAn open-source security runtime for AI agents. Control what agents can access, which actions they can perform, and how they recover when something goes wrong.\n\n- Public beta\n\n- Version 0.11.0b1\n\n- Apache 2.0 license\n\n- Python 3.11+\n\npython -m pip install quaspar-shield-core==0.11.0b1\n\nLocal, single-host public beta.\n\nProtected credential and MCP isolation require a supported non-root Linux environment with bubblewrap and unprivileged user namespaces. Native worker isolation has additional host requirements. Windows and macOS do not get an equivalent isolation boundary. Developers must explicitly configure permissions and route protected operations through the enforcement boundary.\n\nArchitecture\n\n## One boundary between agents and tools.\n\nAgent\n\nSigns each request with its enrolled key.\n\nCharavyuha enforcement boundary\n\n- · Identity and signature\n\n- · Mission and policy\n\n- · Replay and budget\n\n- · Approval when required\n\n- · Signed journal entry\n\nAuthorized tool\n\nRuns only after every check passes.\n\nCapabilities\n\n## What Charavyuha enforces.\n\nIntegrations\n\n## Works with your stack.\n\nLangGraph and OpenAI Agents SDK support install as optional extras.\n\n- Python\n\n- MCP\n\n- LangGraph\n\n- OpenAI Agents SDK\n\n## Start with the five-minute quickstart.\n\nPortable inbox demo on any OS, protected execution on Linux."
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/11/quaspar.com"
+}
