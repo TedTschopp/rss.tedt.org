@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://cloudswap.ai/": {
+      "fetched_at": "2026-12-01T21:56:38.740191Z",
+      "markdown": "### POST /api/quote\n\nPrices one job on every provider. Returns the cheapest fit as choice , the next best offers as ranked , and provider_errors for any provider that did not answer.\n\n{ \"ok\": true, \"choice\": { \"provider\": \"aws\", \"sku\": \"c7i.4xlarge (spot)\", \"region\": \"eu-west-2\", \"geo\": \"eu\", \"price_hr\": 0.193, \"interruptible\": true, \"trust\": \"datacenter\", \"source\": \"live-api\", \"job_cost_usd\": 0.39, \"wall_hours\": 2.0 }, \"ranked\": [ ...the best offers in order, same fields... ], \"provider_errors\": {}, \"offers_seen\": 120, \"offers_fit\": 14 }\n\nExample values. A spec that fails validation returns HTTP 400 with {\"ok\": false, \"errors\": [...]} . Too many requests return HTTP 429 with {\"error\": \"rate limited\"} ."
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/12/cloudswap.ai"
+}
