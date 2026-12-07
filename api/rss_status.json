@@ -1,35 +1,35 @@
 {
-  "timestamp": "2026-12-06T17:08:25.107687+00:00",
+  "timestamp": "2026-12-07T07:06:01.775172+00:00",
   "feeds": {
     "ai_rss_feed.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 250,
-      "last_updated": "Sun, 06 Dec 2026 16:52:14 +0000",
-      "size_bytes": 216890,
+      "last_updated": "Mon, 07 Dec 2026 06:44:57 +0000",
+      "size_bytes": 214987,
       "errors": []
     },
     "ai_rss_feed_archive.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 3926,
-      "last_updated": "Sun, 06 Dec 2026 16:52:14 +0000",
-      "size_bytes": 2832784,
+      "entry_count": 3932,
+      "last_updated": "Mon, 07 Dec 2026 06:44:57 +0000",
+      "size_bytes": 2838101,
       "errors": []
     },
     "aggregated_ea.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 6,
-      "last_updated": "Sun, 06 Dec 2026 16:52:36 +0000",
-      "size_bytes": 6397,
+      "entry_count": 5,
+      "last_updated": "Mon, 07 Dec 2026 06:45:19 +0000",
+      "size_bytes": 5320,
       "errors": []
     },
     "aggregated_ea_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 167,
-      "last_updated": "Sun, 06 Dec 2026 16:52:36 +0000",
+      "last_updated": "Mon, 07 Dec 2026 06:45:19 +0000",
       "size_bytes": 200816,
       "errors": []
     },
@@ -37,15 +37,15 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 200,
-      "last_updated": "Sun, 06 Dec 2026 16:58:26 +0000",
-      "size_bytes": 371827,
+      "last_updated": "Mon, 07 Dec 2026 06:51:16 +0000",
+      "size_bytes": 399201,
       "errors": []
     },
     "aggregated_broad_ai_news_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 1097,
-      "last_updated": "Sun, 06 Dec 2026 16:58:26 +0000",
+      "last_updated": "Mon, 07 Dec 2026 06:51:16 +0000",
       "size_bytes": 615926,
       "errors": []
     }
@@ -66,23 +66,23 @@
       "attempted": 68,
       "skipped": 9,
       "with_items": 60,
-      "failures": 2,
+      "failures": 4,
       "recovered": 0,
-      "failure_rate": 2.94
+      "failure_rate": 5.88
     }
   },
   "pruning_suggestions": [
     {
       "feed": "aggregated_broad_ai_news.xml",
       "url": "https://www.techdirt.com/tag/artificial-intelligence/feed/",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_status": "exception",
       "last_error_excerpt": "http 403"
     },
     {
       "feed": "aggregated_broad_ai_news.xml",
       "url": "https://export.arxiv.org/rss/cs.CL",
-      "consecutive_failures": 3,
+      "consecutive_failures": 4,
       "last_status": "exception",
       "last_error_excerpt": "http 403"
     }
@@ -95,18 +95,18 @@
     "errors": [],
     "counts": {
       "api_items": 80,
-      "stories": 4300,
-      "clusters": 4268
+      "stories": 4964,
+      "clusters": 4929
     },
     "llm_status": {
-      "status": "degraded",
-      "calls": 132,
-      "ok": 130,
-      "errors": 2,
+      "status": "ok",
+      "calls": 185,
+      "ok": 185,
+      "errors": 0,
       "skipped": 0,
       "by_kind": {
-        "ai_relevance": 60,
-        "importance": 41,
+        "ai_relevance": 78,
+        "importance": 76,
         "output_cleanup": 20
       },
       "stages": {
@@ -118,83 +118,83 @@
           "skipped": 0,
           "backlog": {
             "embeddings": {
-              "before": 20,
+              "before": 19,
               "remaining": 0
             },
             "summaries": {
-              "before": 20,
-              "remaining": 10
+              "before": 19,
+              "remaining": 9
             }
           }
         },
         "publish": {
-          "status": "degraded",
-          "calls": 121,
-          "ok": 119,
-          "errors": 2,
+          "status": "ok",
+          "calls": 174,
+          "ok": 174,
+          "errors": 0,
           "skipped": 0,
           "by_kind": {
-            "ai_relevance": 60,
-            "importance": 41,
+            "ai_relevance": 78,
+            "importance": 76,
             "output_cleanup": 20
           },
           "by_model": {
-            "openai/gpt-4.1-mini": 121
+            "openai/gpt-4.1-mini": 174
           },
           "backlog": {
             "ai_relevance": {
-              "before": 60,
+              "before": 78,
               "remaining": 0
             },
             "importance": {
               "before": 0,
-              "remaining": 2
+              "remaining": 0
             },
             "output_cleanup": {
               "before": 20,
               "remaining": 0
             }
           },
-          "backlog_remaining": 2
+          "backlog_remaining": 0
         }
       },
       "backlog": {
         "embeddings": {
-          "before": 20,
+          "before": 19,
           "remaining": 0
         },
         "summaries": {
-          "before": 20,
-          "remaining": 10
+          "before": 19,
+          "remaining": 9
         },
         "ai_relevance": {
-          "before": 60,
+          "before": 78,
           "remaining": 0
         },
         "importance": {
           "before": 0,
-          "remaining": 2
+          "remaining": 0
         },
         "output_cleanup": {
           "before": 20,
           "remaining": 0
         }
       },
-      "backlog_remaining": 12
+      "backlog_remaining": 9
     }
   },
   "gai_source_health": {
-    "timestamp": "2026-12-06T16:52:14.273153+00:00",
-    "status": "ratings",
+    "timestamp": "2026-12-07T06:44:57.562201+00:00",
+    "status": "supplemented",
     "ratings_url": "https://gaiinsights.com/ratings",
     "briefing_url": "https://gaiinsights.com/articles",
     "latest_published_rating_date": "2026-12-04",
-    "latest_selection_date": "2026-12-04",
-    "ratings_age_days": 2,
-    "total_rows": 4176,
+    "latest_selection_date": "2026-12-07",
+    "ratings_age_days": 3,
+    "total_rows": 4182,
     "published_ratings": 4162,
-    "estimated_ratings": 14,
-    "briefing_versions": 70,
+    "estimated_ratings": 20,
+    "briefing_versions": 71,
     "briefing_lookup_error": null,
     "ratings_lookup_error": null,
     "fetched_rating_rows": 4183,
