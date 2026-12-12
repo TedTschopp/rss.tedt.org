@@ -1,33 +1,33 @@
 # Pipeline Report
 
-- Timestamp: 2026-12-11T20:42:12.296066Z
+- Timestamp: 2026-12-12T01:36:13.887351Z
 - Sources configured: 95
-- Raw items: 4734
-- Stories: 4697
-- Clusters: 4662
-- LLM: {'status': 'degraded', 'calls': 403, 'ok': 401, 'errors': 2, 'skipped': 0, 'by_kind': {'ai_relevance': 194, 'importance': 133, 'output_cleanup': 50}, 'stages': {'enrichment': {'status': 'ok', 'calls': 26, 'ok': 26, 'errors': 0, 'skipped': 0, 'backlog': {'embeddings': {'before': 50, 'remaining': 0}, 'summaries': {'before': 50, 'remaining': 25}}}, 'publish': {'status': 'degraded', 'calls': 377, 'ok': 375, 'errors': 2, 'skipped': 0, 'by_kind': {'ai_relevance': 194, 'importance': 133, 'output_cleanup': 50}, 'by_model': {'openai/gpt-4.1-mini': 377}, 'backlog': {'ai_relevance': {'before': 194, 'remaining': 0}, 'importance': {'before': 0, 'remaining': 2}, 'output_cleanup': {'before': 50, 'remaining': 0}}, 'backlog_remaining': 2}}, 'backlog': {'embeddings': {'before': 50, 'remaining': 0}, 'summaries': {'before': 50, 'remaining': 25}, 'ai_relevance': {'before': 194, 'remaining': 0}, 'importance': {'before': 0, 'remaining': 2}, 'output_cleanup': {'before': 50, 'remaining': 0}}, 'backlog_remaining': 27}
+- Raw items: 4343
+- Stories: 4304
+- Clusters: 4269
+- LLM: {'status': 'ok', 'calls': 132, 'ok': 132, 'errors': 0, 'skipped': 0, 'by_kind': {'ai_relevance': 66, 'importance': 36, 'output_cleanup': 19}, 'stages': {'enrichment': {'status': 'ok', 'calls': 11, 'ok': 11, 'errors': 0, 'skipped': 0, 'backlog': {'embeddings': {'before': 20, 'remaining': 0}, 'summaries': {'before': 20, 'remaining': 10}}}, 'publish': {'status': 'ok', 'calls': 121, 'ok': 121, 'errors': 0, 'skipped': 0, 'by_kind': {'ai_relevance': 66, 'importance': 36, 'output_cleanup': 19}, 'by_model': {'openai/gpt-4.1-mini': 121}, 'backlog': {'ai_relevance': {'before': 66, 'remaining': 0}, 'importance': {'before': 0, 'remaining': 0}, 'output_cleanup': {'before': 19, 'remaining': 0}}, 'backlog_remaining': 0}}, 'backlog': {'embeddings': {'before': 20, 'remaining': 0}, 'summaries': {'before': 20, 'remaining': 10}, 'ai_relevance': {'before': 66, 'remaining': 0}, 'importance': {'before': 0, 'remaining': 0}, 'output_cleanup': {'before': 19, 'remaining': 0}}, 'backlog_remaining': 10}
 
 ## LLM Calls
-- Total: 403
-- Enrichment: 26
-- Publish: 377
+- Total: 132
+- Enrichment: 11
+- Publish: 121
 
 ## Enrichment Backlog
-- Remaining: 27
+- Remaining: 10
 - embeddings: 0
-- summaries: 25
+- summaries: 10
 - ai_relevance: 0
-- importance: 2
+- importance: 0
 - output_cleanup: 0
 
 ## Stage Timings (seconds)
-- load_sources_and_state: 0.03
-- ingestion: 27.24
-- normalize: 0.14
-- dedupe: 0.11
-- llm_enrich: 45.29
-- cluster: 0.23
-- score: 0.04
-- write_intermediate_outputs: 0.64
-- publish: 2163.14
-- persist_llm_cache: 0.32
+- load_sources_and_state: 0.02
+- ingestion: 27.29
+- normalize: 0.10
+- dedupe: 0.08
+- llm_enrich: 26.29
+- cluster: 0.19
+- score: 0.03
+- write_intermediate_outputs: 0.41
+- publish: 465.75
+- persist_llm_cache: 0.24
