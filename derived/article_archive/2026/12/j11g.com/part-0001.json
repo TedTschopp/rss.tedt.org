@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://j11g.com/im-still-faster-than-an-llm-i-think": {
+      "fetched_at": "2026-12-13T12:10:12.574430Z",
+      "markdown": "# I'm still faster than AI (I think)\n\n12 December 2026\n\nI have a bunch of small apps living in /apps . I decided it was time to move them to their own subdomain: apps.mydomain.com .\n\nThis means\n\n- Creating a vhost in Apache with a FQDN to point to this dir as a DocumentRoot\n\n- Run certbot to generate a SSL certificate and Apache config\n\nThat is it. I love Apache and I love certbot .\n\nI could ask an AI agent to do this. Of course. But how many words would I need to prompt it and give context? Or hook up the agent to my VPS?\n\nBut I think I know what I am doing. I could just do it myself?\n\nFull disclosure:\n\n43509 2026-11-14 09:41:36 cd /etc/apache2/sites-available/ 43510 2026-11-14 09:41:36 ll 43511 2026-11-14 09:41:48 cp books.j11g.com.conf apps.piks.nl.conf 43512 2026-11-14 09:41:49 vi apps.piks.nl.conf 43513 2026-11-14 09:42:44 grep books * 43514 2026-11-14 09:42:55 vi j11g.com-le-ssl.conf 43515 2026-11-14 09:43:49 vi apps.piks.nl.conf 43516 2026-11-14 09:45:03 a2ensite 43517 2026-11-14 09:45:11 systemctl reload apache2 43518 2026-11-14 09:45:31 history |grep certbot 43519 2026-11-14 09:45:41 certbot --apache -d apps.piks.nl 43520 2026-11-14 09:46:24 ll 43521 2026-11-14 09:46:28 cat apps.piks.nl-le-ssl.conf\n\nLess than 5 minutes. Still, as you may notice, I made a couple of mistakes. And I had to double-check a couple of other files since I copied part of the config of another subdomain.\n\nSo without mistakes, it could've been this, a minimum of 4 commands:\n\n43509 2026-11-14 09:41:36 vi /etc/apache2/sites-available/apps.piks.nl.conf 43516 2026-11-14 09:45:03 a2ensite 43517 2026-11-14 09:45:11 systemctl reload apache2 43519 2026-11-14 09:45:41 certbot --apache -d apps.piks.nl\n\nAnd this would have been ... 2 minutes? And I know exactly what happened and I know how it works.\n\nThat still counts for something, right?\n\nA.I.\n\n⬅ Previous post The checks of Donald Knuth"
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/12/j11g.com"
+}
