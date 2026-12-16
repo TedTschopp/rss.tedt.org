@@ -1,35 +1,35 @@
 {
-  "timestamp": "2026-12-15T04:51:55.178878+00:00",
+  "timestamp": "2026-12-16T00:23:27.252892+00:00",
   "feeds": {
     "ai_rss_feed.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 243,
-      "last_updated": "Tue, 15 Dec 2026 04:36:59 +0000",
-      "size_bytes": 210139,
+      "entry_count": 249,
+      "last_updated": "Tue, 15 Dec 2026 23:38:58 +0000",
+      "size_bytes": 215273,
       "errors": []
     },
     "ai_rss_feed_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 3969,
-      "last_updated": "Tue, 15 Dec 2026 04:36:59 +0000",
+      "last_updated": "Tue, 15 Dec 2026 23:38:58 +0000",
       "size_bytes": 2870314,
       "errors": []
     },
     "aggregated_ea.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 14,
-      "last_updated": "Tue, 15 Dec 2026 04:37:22 +0000",
-      "size_bytes": 10330,
+      "entry_count": 16,
+      "last_updated": "Tue, 15 Dec 2026 23:39:26 +0000",
+      "size_bytes": 15918,
       "errors": []
     },
     "aggregated_ea_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 168,
-      "last_updated": "Tue, 15 Dec 2026 04:37:22 +0000",
+      "last_updated": "Tue, 15 Dec 2026 23:39:26 +0000",
       "size_bytes": 201371,
       "errors": []
     },
@@ -37,15 +37,15 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 200,
-      "last_updated": "Tue, 15 Dec 2026 04:41:51 +0000",
-      "size_bytes": 379252,
+      "last_updated": "Tue, 15 Dec 2026 23:44:09 +0000",
+      "size_bytes": 316147,
       "errors": []
     },
     "aggregated_broad_ai_news_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 1126,
-      "last_updated": "Tue, 15 Dec 2026 04:41:51 +0000",
+      "last_updated": "Tue, 15 Dec 2026 23:44:09 +0000",
       "size_bytes": 633391,
       "errors": []
     }
@@ -65,7 +65,7 @@
       "total_sources": 77,
       "attempted": 57,
       "skipped": 20,
-      "with_items": 53,
+      "with_items": 56,
       "failures": 0,
       "recovered": 0,
       "failure_rate": 0.0
@@ -78,110 +78,110 @@
     "pipeline_report_exists": true,
     "errors": [],
     "counts": {
-      "api_items": 80,
-      "stories": 4264,
-      "clusters": 4233
+      "api_items": 200,
+      "stories": 5991,
+      "clusters": 5960
     },
     "llm_status": {
       "status": "degraded",
-      "calls": 155,
-      "ok": 154,
-      "errors": 1,
+      "calls": 469,
+      "ok": 467,
+      "errors": 2,
       "skipped": 0,
       "by_kind": {
-        "ai_relevance": 73,
-        "importance": 51,
-        "output_cleanup": 20
+        "ai_relevance": 200,
+        "importance": 193,
+        "output_cleanup": 50
       },
       "stages": {
         "enrichment": {
           "status": "ok",
-          "calls": 11,
-          "ok": 11,
+          "calls": 26,
+          "ok": 26,
           "errors": 0,
           "skipped": 0,
           "backlog": {
             "embeddings": {
-              "before": 19,
+              "before": 50,
               "remaining": 0
             },
             "summaries": {
-              "before": 18,
-              "remaining": 8
+              "before": 50,
+              "remaining": 25
             }
           }
         },
         "publish": {
           "status": "degraded",
-          "calls": 144,
-          "ok": 143,
-          "errors": 1,
+          "calls": 443,
+          "ok": 441,
+          "errors": 2,
           "skipped": 0,
           "by_kind": {
-            "ai_relevance": 73,
-            "importance": 51,
-            "output_cleanup": 20
+            "ai_relevance": 200,
+            "importance": 193,
+            "output_cleanup": 50
           },
           "by_model": {
-            "openai/gpt-4.1-mini": 144
+            "openai/gpt-4.1-mini": 443
           },
           "backlog": {
             "ai_relevance": {
-              "before": 73,
+              "before": 200,
               "remaining": 0
             },
             "importance": {
               "before": 0,
-              "remaining": 1
+              "remaining": 2
             },
             "output_cleanup": {
-              "before": 20,
+              "before": 50,
               "remaining": 0
             }
           },
-          "backlog_remaining": 1
+          "backlog_remaining": 2
         }
       },
       "backlog": {
         "embeddings": {
-          "before": 19,
+          "before": 50,
           "remaining": 0
         },
         "summaries": {
-          "before": 18,
-          "remaining": 8
+          "before": 50,
+          "remaining": 25
         },
         "ai_relevance": {
-          "before": 73,
+          "before": 200,
           "remaining": 0
         },
         "importance": {
           "before": 0,
-          "remaining": 1
+          "remaining": 2
         },
         "output_cleanup": {
-          "before": 20,
+          "before": 50,
           "remaining": 0
         }
       },
-      "backlog_remaining": 9
+      "backlog_remaining": 27
     }
   },
   "gai_source_health": {
-    "timestamp": "2026-12-15T04:36:59.543572+00:00",
+    "timestamp": "2026-12-15T23:38:58.530104+00:00",
     "status": "ratings",
     "ratings_url": "https://gaiinsights.com/ratings",
     "briefing_url": "https://gaiinsights.com/articles",
-    "latest_published_rating_date": "2026-12-14",
-    "latest_selection_date": "2026-12-14",
-    "ratings_age_days": 1,
-    "total_rows": 4212,
-    "published_ratings": 4197,
+    "latest_published_rating_date": "2026-12-15",
+    "latest_selection_date": "2026-12-15",
+    "ratings_age_days": 0,
+    "total_rows": 4218,
+    "published_ratings": 4203,
     "estimated_ratings": 15,
-    "briefing_versions": 76,
+    "briefing_versions": 77,
     "briefing_lookup_error": null,
     "ratings_lookup_error": null,
-    "fetched_rating_rows": 4218,
+    "fetched_rating_rows": 4224,
     "archive_recovery": {
       "checked_on": "2026-10-03",
       "source": "Internet Archive CDX index and replay",
