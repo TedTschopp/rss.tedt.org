@@ -1,19 +1,19 @@
 {
-  "timestamp": "2026-12-16T03:46:30.832259+00:00",
+  "timestamp": "2026-12-16T15:32:04.220480+00:00",
   "feeds": {
     "ai_rss_feed.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 243,
-      "last_updated": "Wed, 16 Dec 2026 03:31:17 +0000",
-      "size_bytes": 210079,
+      "entry_count": 249,
+      "last_updated": "Wed, 16 Dec 2026 14:44:42 +0000",
+      "size_bytes": 214900,
       "errors": []
     },
     "ai_rss_feed_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 3975,
-      "last_updated": "Wed, 16 Dec 2026 03:31:17 +0000",
+      "last_updated": "Wed, 16 Dec 2026 14:44:42 +0000",
       "size_bytes": 2875508,
       "errors": []
     },
@@ -21,7 +21,7 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 6,
-      "last_updated": "Wed, 16 Dec 2026 03:31:40 +0000",
+      "last_updated": "Wed, 16 Dec 2026 14:45:08 +0000",
       "size_bytes": 6147,
       "errors": []
     },
@@ -29,7 +29,7 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 168,
-      "last_updated": "Wed, 16 Dec 2026 03:31:40 +0000",
+      "last_updated": "Wed, 16 Dec 2026 14:45:08 +0000",
       "size_bytes": 201371,
       "errors": []
     },
@@ -37,16 +37,16 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 200,
-      "last_updated": "Wed, 16 Dec 2026 03:36:18 +0000",
-      "size_bytes": 315335,
+      "last_updated": "Wed, 16 Dec 2026 14:49:45 +0000",
+      "size_bytes": 347948,
       "errors": []
     },
     "aggregated_broad_ai_news_archive.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 1126,
-      "last_updated": "Wed, 16 Dec 2026 03:36:18 +0000",
-      "size_bytes": 633391,
+      "entry_count": 1127,
+      "last_updated": "Wed, 16 Dec 2026 14:49:45 +0000",
+      "size_bytes": 634109,
       "errors": []
     }
   },
@@ -65,7 +65,7 @@
       "total_sources": 77,
       "attempted": 57,
       "skipped": 20,
-      "with_items": 49,
+      "with_items": 56,
       "failures": 0,
       "recovered": 0,
       "failure_rate": 0.0
@@ -78,110 +78,110 @@
     "pipeline_report_exists": true,
     "errors": [],
     "counts": {
-      "api_items": 80,
-      "stories": 3866,
-      "clusters": 3835
+      "api_items": 200,
+      "stories": 5315,
+      "clusters": 5284
     },
     "llm_status": {
-      "status": "degraded",
-      "calls": 130,
-      "ok": 128,
-      "errors": 2,
+      "status": "ok",
+      "calls": 467,
+      "ok": 467,
+      "errors": 0,
       "skipped": 0,
       "by_kind": {
-        "ai_relevance": 61,
-        "importance": 39,
-        "output_cleanup": 19
+        "ai_relevance": 196,
+        "importance": 195,
+        "output_cleanup": 50
       },
       "stages": {
         "enrichment": {
           "status": "ok",
-          "calls": 11,
-          "ok": 11,
+          "calls": 26,
+          "ok": 26,
           "errors": 0,
           "skipped": 0,
           "backlog": {
             "embeddings": {
-              "before": 20,
+              "before": 50,
               "remaining": 0
             },
             "summaries": {
-              "before": 20,
-              "remaining": 10
+              "before": 50,
+              "remaining": 25
             }
           }
         },
         "publish": {
-          "status": "degraded",
-          "calls": 119,
-          "ok": 117,
-          "errors": 2,
+          "status": "ok",
+          "calls": 441,
+          "ok": 441,
+          "errors": 0,
           "skipped": 0,
           "by_kind": {
-            "ai_relevance": 61,
-            "importance": 39,
-            "output_cleanup": 19
+            "ai_relevance": 196,
+            "importance": 195,
+            "output_cleanup": 50
           },
           "by_model": {
-            "openai/gpt-4.1-mini": 119
+            "openai/gpt-4.1-mini": 441
           },
           "backlog": {
             "ai_relevance": {
-              "before": 61,
+              "before": 196,
               "remaining": 0
             },
             "importance": {
               "before": 0,
-              "remaining": 2
+              "remaining": 0
             },
             "output_cleanup": {
-              "before": 19,
+              "before": 50,
               "remaining": 0
             }
           },
-          "backlog_remaining": 2
+          "backlog_remaining": 0
         }
       },
       "backlog": {
         "embeddings": {
-          "before": 20,
+          "before": 50,
           "remaining": 0
         },
         "summaries": {
-          "before": 20,
-          "remaining": 10
+          "before": 50,
+          "remaining": 25
         },
         "ai_relevance": {
-          "before": 61,
+          "before": 196,
           "remaining": 0
         },
         "importance": {
           "before": 0,
-          "remaining": 2
+          "remaining": 0
         },
         "output_cleanup": {
-          "before": 19,
+          "before": 50,
           "remaining": 0
         }
       },
-      "backlog_remaining": 12
+      "backlog_remaining": 25
     }
   },
   "gai_source_health": {
-    "timestamp": "2026-12-16T03:31:16.907634+00:00",
+    "timestamp": "2026-12-16T14:44:42.589474+00:00",
     "status": "ratings",
     "ratings_url": "https://gaiinsights.com/ratings",
     "briefing_url": "https://gaiinsights.com/articles",
-    "latest_published_rating_date": "2026-12-15",
-    "latest_selection_date": "2026-12-15",
-    "ratings_age_days": 1,
-    "total_rows": 4218,
-    "published_ratings": 4203,
+    "latest_published_rating_date": "2026-12-16",
+    "latest_selection_date": "2026-12-16",
+    "ratings_age_days": 0,
+    "total_rows": 4224,
+    "published_ratings": 4209,
     "estimated_ratings": 15,
-    "briefing_versions": 77,
+    "briefing_versions": 78,
     "briefing_lookup_error": null,
     "ratings_lookup_error": null,
-    "fetched_rating_rows": 4224,
+    "fetched_rating_rows": 4230,
     "archive_recovery": {
       "checked_on": "2026-10-03",
       "source": "Internet Archive CDX index and replay",
