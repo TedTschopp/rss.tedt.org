@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-18T15:07:12.183075Z",
+  "timestamp": "2026-12-18T20:40:39.410589Z",
   "sources_configured": 95,
   "fetch_attempts": 95,
-  "raw_items": 5401,
-  "items": 5401,
-  "stories": 5360,
-  "clusters": 5330,
+  "raw_items": 4551,
+  "items": 4551,
+  "stories": 4508,
+  "clusters": 4478,
   "api_items": 80,
   "backfill_mode": false,
   "llm_status": {
-    "status": "degraded",
-    "calls": 161,
-    "ok": 157,
-    "errors": 4,
+    "status": "ok",
+    "calls": 165,
+    "ok": 165,
+    "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 71,
-      "importance": 59,
+      "ai_relevance": 74,
+      "importance": 60,
       "output_cleanup": 20
     },
     "stages": {
@@ -39,34 +39,34 @@
         }
       },
       "publish": {
-        "status": "degraded",
-        "calls": 150,
-        "ok": 146,
-        "errors": 4,
+        "status": "ok",
+        "calls": 154,
+        "ok": 154,
+        "errors": 0,
         "skipped": 0,
         "by_kind": {
-          "ai_relevance": 71,
-          "importance": 59,
+          "ai_relevance": 74,
+          "importance": 60,
           "output_cleanup": 20
         },
         "by_model": {
-          "openai/gpt-4.1-mini": 150
+          "openai/gpt-4.1-mini": 154
         },
         "backlog": {
           "ai_relevance": {
-            "before": 71,
+            "before": 74,
             "remaining": 0
           },
           "importance": {
             "before": 0,
-            "remaining": 4
+            "remaining": 0
           },
           "output_cleanup": {
             "before": 20,
             "remaining": 0
           }
         },
-        "backlog_remaining": 4
+        "backlog_remaining": 0
       }
     },
     "backlog": {
@@ -79,19 +79,19 @@
         "remaining": 10
       },
       "ai_relevance": {
-        "before": 71,
+        "before": 74,
         "remaining": 0
       },
       "importance": {
         "before": 0,
-        "remaining": 4
+        "remaining": 0
       },
       "output_cleanup": {
         "before": 20,
         "remaining": 0
       }
     },
-    "backlog_remaining": 14
+    "backlog_remaining": 10
   },
   "llm_enrichment_status": {
     "status": "ok",
@@ -111,45 +111,45 @@
     }
   },
   "llm_publish_status": {
-    "status": "degraded",
-    "calls": 150,
-    "ok": 146,
-    "errors": 4,
+    "status": "ok",
+    "calls": 154,
+    "ok": 154,
+    "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 71,
-      "importance": 59,
+      "ai_relevance": 74,
+      "importance": 60,
       "output_cleanup": 20
     },
     "by_model": {
-      "openai/gpt-4.1-mini": 150
+      "openai/gpt-4.1-mini": 154
     },
     "backlog": {
       "ai_relevance": {
-        "before": 71,
+        "before": 74,
         "remaining": 0
       },
       "importance": {
         "before": 0,
-        "remaining": 4
+        "remaining": 0
       },
       "output_cleanup": {
         "before": 20,
         "remaining": 0
       }
     },
-    "backlog_remaining": 4
+    "backlog_remaining": 0
   },
   "stage_timings_sec": {
-    "load_sources_and_state": 0.0197,
-    "ingestion": 27.778,
-    "normalize": 0.1297,
-    "dedupe": 0.0908,
-    "llm_enrich": 24.3198,
-    "cluster": 0.2028,
-    "score": 0.0589,
-    "write_intermediate_outputs": 0.543,
-    "publish": 973.5617,
-    "persist_llm_cache": 0.2546
+    "load_sources_and_state": 0.043,
+    "ingestion": 29.7623,
+    "normalize": 0.2002,
+    "dedupe": 0.1285,
+    "llm_enrich": 22.8427,
+    "cluster": 0.2841,
+    "score": 0.0447,
+    "write_intermediate_outputs": 0.601,
+    "publish": 732.01,
+    "persist_llm_cache": 0.2803
   }
 }
