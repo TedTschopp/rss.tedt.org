@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://guise.nightmode.dev/": {
+      "fetched_at": "2026-12-19T19:41:06.031722Z",
+      "markdown": "# Switch profiles in one command.\n\nGuise switches your CLI tools between work and personal accounts, manually or by directory.\n\n## Two Claude Code accounts, side by side.\n\nSign in to each profile once. Run your work account in one terminal and your personal account in another without logging out to switch.\n\nGuise selects a separate config directory for each profile using CLAUDE_CONFIG_DIR for Claude Code or CODEX_HOME for Codex.\n\nguise create work --tools claude guise create personal --tools claude guise login work claude guise login personal claude\n\nguise exec work -- claude\n\nguise exec personal -- claude\n\n## Switch profiles by directory.\n\nBind your existing folders once. In auto mode, Guise picks the right account for each project as you cd .\n\nguise bind work ~/src/work guise bind personal ~/src/personal guise auto\n\n$ cd ~/src/work/api $ claude ❯ /status\n\n$ cd ~/src/personal/blog $ claude ❯ /status\n\n## Reuse agent skills\n\nShare each agent’s skills across profiles in Claude Code, Codex, Pi, and Gemini CLI.\n\n## Run a one-off\n\nUse another profile for a single command without switching the rest of your shell.\n\n## Supported tools\n\n- Git git\n\n- GitHub CLI gh\n\n- Claude Code claude\n\n- Codex codex\n\n- Gemini CLI gemini\n\n- Pi pi\n\n- AWS CLI aws\n\n- Google Cloud CLI gcloud\n\n- Kubernetes kubectl\n\n- Vercel vercel\n\n## Quickstart\n\nInstall on macOS or Linux with Rust 1.89+ and Cargo, or download a binary .\n\ncargo install --locked --git https://github.com/darvid/guise.git guise init eval \"$(guise activate zsh)\"\n\nFor new terminals, add the last line to ~/.zshrc after mise activation."
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/12/guise.nightmode.dev"
+}
