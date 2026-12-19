@@ -1344,6 +1344,7 @@ def aggregate_external_feeds(cfg):
         else:
             try:
                 from pipeline.llm_client import GitHubModelsClient, LLMProviderConfigError, OpenAIAPIClient
+                from pipeline.chat_models import chat_model
                 from pipeline.github_models_limits import (
                     llm_call_limits as github_models_call_limits_fn,
                     llm_global_daily_request_cap as llm_global_daily_request_cap_fn,
@@ -1489,7 +1490,7 @@ def aggregate_external_feeds(cfg):
                 timeout_sec=article_fetch_timeout_sec,
                 max_chars=article_max_chars,
             )
-            relevance_model = str(cfg.get('ai_relevance_model') or 'openai/gpt-4.1-mini')
+            relevance_model = chat_model({**cfg, 'llm_provider': provider_name}, 'ai_relevance_model')
             relevance_context_hash = _ai_relevance_context_hash(
                 title_for_grading,
                 context_for_grading,
@@ -1543,7 +1544,7 @@ def aggregate_external_feeds(cfg):
                 continue
 
             try:
-                importance_model = str(cfg.get('importance_model') or 'openai/gpt-4.1-mini')
+                importance_model = chat_model({**cfg, 'llm_provider': provider_name}, 'importance_model')
                 result, _meta = _aggregated_model_call(
                     importance_model,
                     lambda: importance_client.grade_importance(

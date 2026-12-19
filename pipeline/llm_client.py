@@ -9,6 +9,8 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import requests
 
+from .chat_models import GITHUB_CHAT_MODEL, OPENAI_CHAT_MODEL
+
 
 BUSINESS_IMPACT_TAGS = {1: "[ ~ ]", 2: "[ * ]", 3: "[ ! ]"}
 TECHNICAL_IMPACT_TAGS = {1: "[ ◻ ]", 2: "[ ◼ ]", 3: "[ ⬢ ]"}
@@ -214,6 +216,8 @@ def _string_list(value: Any) -> list[str]:
 
 
 class GitHubModelsClient:
+    default_chat_model = GITHUB_CHAT_MODEL
+
     def __init__(self, token: str, endpoint: str = "https://models.github.ai/inference", timeout_sec: int = 25):
         self.token = token
         self.endpoint = endpoint.rstrip("/")
@@ -231,6 +235,38 @@ class GitHubModelsClient:
         self.prompts_dir = Path("prompts")
         self.headline_instructions_path = HEADLINE_INSTRUCTIONS_PATH
         self.article_summary_instructions_path = ARTICLE_SUMMARY_INSTRUCTIONS_PATH
+
+    def _chat_payload(self, model, system_prompt, user_prompt, schema, temperature):
+        return {
+            "model": self._request_model_name(model),
+            "messages": [
+                {"role": "system", "content": system_prompt},
+                {"role": "user", "content": user_prompt},
+            ],
+            "temperature": temperature,
+            "response_format": schema,
+        }
+
+    @staticmethod
+    def _parse_chat_response(data: dict[str, Any]) -> dict[str, Any]:
+        if not isinstance(data, dict):
+            raise ValueError("Chat completion response must be an object")
+        choices = data.get("choices")
+        if not isinstance(choices, list) or not choices or not isinstance(choices[0], dict):
+            raise ValueError("Chat completion did not contain a choice")
+        choice = choices[0]
+        if choice.get("finish_reason") not in {None, "stop"}:
+            raise ValueError("Chat completion did not finish successfully")
+        message = choice.get("message")
+        if not isinstance(message, dict) or message.get("refusal"):
+            raise ValueError("Chat completion was refused or missing its message")
+        content = message.get("content")
+        if not isinstance(content, str) or not content.strip():
+            raise ValueError("Chat completion did not contain JSON text")
+        parsed = json.loads(content)
+        if not isinstance(parsed, dict):
+            raise ValueError("Chat completion JSON must be an object")
+        return parsed
 
     def _request_model_name(self, model: str) -> str:
         return model
@@ -351,7 +387,8 @@ class GitHubModelsClient:
         usage = data.get("usage", {})
         return {"vectors": vectors, "usage": usage, "latency_ms": latency_ms, "model": model, "input_hash": self.input_hash(payload)}
 
-    def summarize(self, title: str, summary: str, model: str = "openai/gpt-4.1-mini") -> dict[str, Any]:
+    def summarize(self, title: str, summary: str, model: str | None = None) -> dict[str, Any]:
+        model = model or self.default_chat_model
         default_schema: dict[str, Any] = {
             "type": "json_schema",
             "json_schema": {
@@ -373,30 +410,14 @@ class GitHubModelsClient:
         user_template = self._load_text_prompt("summary_user.txt", "Title: {title}\n\nContext: {summary}")
         user_prompt = user_template.format(title=title, summary=summary)
 
-        payload: dict[str, Any] = {
-            "model": self._request_model_name(model),
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt}
-            ],
-            "temperature": 0.2,
-            "response_format": schema,
-        }
+        payload = self._chat_payload(model, system_prompt, user_prompt, schema, 0.2)
 
         started = time.perf_counter()
         response = self._post("chat/completions", payload)
         latency_ms = int((time.perf_counter() - started) * 1000)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
-        choices = data.get("choices")
-        first_choice: dict[str, Any] = {}
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            first_choice = cast(dict[str, Any], choices[0])
-        message = first_choice.get("message", {})
-        message_map: dict[str, Any] = cast(dict[str, Any], message) if isinstance(message, dict) else {}
-        content_raw = message_map.get("content", "{}")
-        content = str(content_raw).strip()
-        parsed: dict[str, Any] = json.loads(content)
+        parsed = self._parse_chat_response(data)
         return {
             "summary": parsed.get("summary", ""),
             "topics": parsed.get("topics", []),
@@ -412,8 +433,9 @@ class GitHubModelsClient:
         title: str,
         summary: str,
         source_context: str,
-        model: str = "openai/gpt-4.1-mini",
+        model: str | None = None,
     ) -> dict[str, Any]:
+        model = model or self.default_chat_model
         default_schema: dict[str, Any] = {
             "type": "json_schema",
             "json_schema": {
@@ -434,29 +456,14 @@ class GitHubModelsClient:
         )
         user_prompt = user_template.format(title=title, summary=summary, source_context=source_context)
 
-        payload: dict[str, Any] = {
-            "model": self._request_model_name(model),
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.1,
-            "response_format": schema,
-        }
+        payload = self._chat_payload(model, system_prompt, user_prompt, schema, 0.1)
 
         started = time.perf_counter()
         response = self._post("chat/completions", payload)
         latency_ms = int((time.perf_counter() - started) * 1000)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
-        choices = data.get("choices")
-        first_choice: dict[str, Any] = {}
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            first_choice = cast(dict[str, Any], choices[0])
-        message = first_choice.get("message", {})
-        message_map: dict[str, Any] = cast(dict[str, Any], message) if isinstance(message, dict) else {}
-        content = str(message_map.get("content", "{}") or "{}").strip()
-        parsed: dict[str, Any] = json.loads(content)
+        parsed = self._parse_chat_response(data)
         return {
             "title": str(parsed.get("title") or title).strip(),
             "usage": data.get("usage", {}),
@@ -470,8 +477,9 @@ class GitHubModelsClient:
         title: str,
         summary: str,
         source_context: str,
-        model: str = "openai/gpt-4.1-mini",
+        model: str | None = None,
     ) -> dict[str, Any]:
+        model = model or self.default_chat_model
         default_schema: dict[str, Any] = {
             "type": "json_schema",
             "json_schema": {
@@ -492,29 +500,14 @@ class GitHubModelsClient:
         )
         user_prompt = user_template.format(title=title, summary=summary, source_context=source_context)
 
-        payload: dict[str, Any] = {
-            "model": self._request_model_name(model),
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.1,
-            "response_format": schema,
-        }
+        payload = self._chat_payload(model, system_prompt, user_prompt, schema, 0.1)
 
         started = time.perf_counter()
         response = self._post("chat/completions", payload)
         latency_ms = int((time.perf_counter() - started) * 1000)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
-        choices = data.get("choices")
-        first_choice: dict[str, Any] = {}
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            first_choice = cast(dict[str, Any], choices[0])
-        message = first_choice.get("message", {})
-        message_map: dict[str, Any] = cast(dict[str, Any], message) if isinstance(message, dict) else {}
-        content = str(message_map.get("content", "{}") or "{}").strip()
-        parsed: dict[str, Any] = json.loads(content)
+        parsed = self._parse_chat_response(data)
         return {
             "description": str(parsed.get("description") or summary).strip(),
             "usage": data.get("usage", {}),
@@ -528,8 +521,9 @@ class GitHubModelsClient:
         title: str,
         summary: str,
         source_context: str,
-        model: str = "openai/gpt-4.1-mini",
+        model: str | None = None,
     ) -> dict[str, Any]:
+        model = model or self.default_chat_model
         default_schema: dict[str, Any] = {
             "type": "json_schema",
             "json_schema": {
@@ -553,29 +547,14 @@ class GitHubModelsClient:
         )
         user_prompt = user_template.format(title=title, summary=summary, source_context=source_context)
 
-        payload: dict[str, Any] = {
-            "model": self._request_model_name(model),
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.1,
-            "response_format": schema,
-        }
+        payload = self._chat_payload(model, system_prompt, user_prompt, schema, 0.1)
 
         started = time.perf_counter()
         response = self._post("chat/completions", payload)
         latency_ms = int((time.perf_counter() - started) * 1000)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
-        choices = data.get("choices")
-        first_choice: dict[str, Any] = {}
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            first_choice = cast(dict[str, Any], choices[0])
-        message = first_choice.get("message", {})
-        message_map: dict[str, Any] = cast(dict[str, Any], message) if isinstance(message, dict) else {}
-        content = str(message_map.get("content", "{}") or "{}").strip()
-        parsed: dict[str, Any] = json.loads(content)
+        parsed = self._parse_chat_response(data)
         return {
             "title": str(parsed.get("title") or title).strip(),
             "description": str(parsed.get("description") or summary).strip(),
@@ -590,9 +569,10 @@ class GitHubModelsClient:
         title: str,
         summary: str,
         rubric_markdown: str,
-        model: str = "openai/gpt-4.1-mini",
+        model: str | None = None,
         article: str = "",
     ) -> dict[str, Any]:
+        model = model or self.default_chat_model
         default_schema: dict[str, Any] = {
             "type": "json_schema",
             "json_schema": {
@@ -631,30 +611,14 @@ class GitHubModelsClient:
         )
         user_prompt = user_template.format(title=title, summary=summary, rubric=rubric_markdown, article=article)
 
-        payload: dict[str, Any] = {
-            "model": self._request_model_name(model),
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.0,
-            "response_format": schema,
-        }
+        payload = self._chat_payload(model, system_prompt, user_prompt, schema, 0.0)
 
         started = time.perf_counter()
         response = self._post("chat/completions", payload)
         latency_ms = int((time.perf_counter() - started) * 1000)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
-        choices = data.get("choices")
-        first_choice: dict[str, Any] = {}
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            first_choice = cast(dict[str, Any], choices[0])
-        message = first_choice.get("message", {})
-        message_map: dict[str, Any] = cast(dict[str, Any], message) if isinstance(message, dict) else {}
-        content_raw = message_map.get("content", "{}")
-        content = str(content_raw).strip()
-        parsed: dict[str, Any] = json.loads(content)
+        parsed = self._parse_chat_response(data)
         is_ai_related = bool(parsed.get("is_ai_related"))
         decision = str(parsed.get("decision") or ("proceed" if is_ai_related else "skip"))
 
@@ -676,9 +640,10 @@ class GitHubModelsClient:
         title: str,
         summary: str,
         rubric_markdown: str,
-        model: str = "openai/gpt-4.1-mini",
+        model: str | None = None,
         article: str = "",
     ) -> dict[str, Any]:
+        model = model or self.default_chat_model
         default_schema: dict[str, Any] = {
             "type": "json_schema",
             "json_schema": {
@@ -737,30 +702,14 @@ class GitHubModelsClient:
         )
         user_prompt = user_template.format(title=title, summary=summary, rubric=rubric_markdown, article=article)
 
-        payload: dict[str, Any] = {
-            "model": self._request_model_name(model),
-            "messages": [
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_prompt},
-            ],
-            "temperature": 0.0,
-            "response_format": schema,
-        }
+        payload = self._chat_payload(model, system_prompt, user_prompt, schema, 0.0)
 
         started = time.perf_counter()
         response = self._post("chat/completions", payload)
         latency_ms = int((time.perf_counter() - started) * 1000)
         response.raise_for_status()
         data: dict[str, Any] = response.json()
-        choices = data.get("choices")
-        first_choice: dict[str, Any] = {}
-        if isinstance(choices, list) and choices and isinstance(choices[0], dict):
-            first_choice = cast(dict[str, Any], choices[0])
-        message = first_choice.get("message", {})
-        message_map: dict[str, Any] = cast(dict[str, Any], message) if isinstance(message, dict) else {}
-        content_raw = message_map.get("content", "{}")
-        content = str(content_raw).strip()
-        parsed: dict[str, Any] = json.loads(content)
+        parsed = self._parse_chat_response(data)
         business_level = parsed.get("business_level")
         technical_level = parsed.get("technical_level")
         try:
@@ -804,6 +753,32 @@ class GitHubModelsClient:
 
 
 class OpenAIAPIClient(GitHubModelsClient):
+    default_chat_model = OPENAI_CHAT_MODEL
+    # Visible JSON budgets, including reasoning tokens if an override enables them.
+    CHAT_TOKEN_BUDGETS = {
+        "story_enrichment": 1200,
+        "output_title_rewrite": 384,
+        "output_description_rewrite": 1200,
+        "output_cleanup_rewrite": 1600,
+        "ai_relevance_gate": 1024,
+        "importance_grading": 2048,
+    }
+
+    def _chat_payload(self, model, system_prompt, user_prompt, schema, temperature):
+        payload = super()._chat_payload(model, system_prompt, user_prompt, schema, temperature)
+        wire_model = payload["model"]
+        if wire_model.startswith(("gpt-6", "gpt-5", "o1", "o3", "o4")):
+            payload.pop("temperature", None)
+            payload["messages"][0]["role"] = "developer"
+        if wire_model.startswith("gpt-6"):
+            payload["reasoning_effort"] = "none" if wire_model.startswith(("gpt-6-luna", "gpt-6.1-terra")) else "low"
+        format_spec = schema.get("json_schema", {})
+        if schema.get("type") == "json_schema":
+            format_spec = {**format_spec, "strict": True}
+            payload["response_format"] = {**schema, "json_schema": format_spec}
+        payload["max_completion_tokens"] = self.CHAT_TOKEN_BUDGETS.get(format_spec.get("name"), 2048)
+        return payload
+
     def __init__(
         self,
         *,

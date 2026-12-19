@@ -13,6 +13,7 @@ from scripts.feed_generator import MultiFeedGenerator
 
 from .article_content import fetch_article_markdown
 from .article_cache import ArticleCacheError, SQLiteArticleCache, import_json, load_legacy_json
+from .chat_models import chat_model
 from .constants import DEFAULT_PIPELINE_CONFIG
 from .github_models_limits import (
     llm_call_limits,
@@ -407,14 +408,14 @@ def _publish_outputs(
     top_stories: list[dict[str, Any]] = ai_only_stories[:publish_top_n]
 
     importance_backfill_days = int(cfg.get("importance_backfill_days", 60))
-    ai_relevance_model = str(cfg.get("ai_relevance_model", "openai/gpt-4.1-mini"))
+    ai_relevance_model = chat_model(cfg, "ai_relevance_model")
     ai_relevance_max_calls = max(0, int(cfg.get("ai_relevance_max_calls", 0)))
-    importance_model = str(cfg.get("importance_model", "openai/gpt-4.1-mini"))
+    importance_model = chat_model(cfg, "importance_model")
     importance_max_calls = max(0, int(cfg.get("importance_max_calls", 0)))
     output_cleanup_enabled = str(cfg.get("output_cleanup_enabled", True)).lower() not in {"0", "false", "no"}
     output_cleanup_top_n = max(0, int(cfg.get("output_cleanup_top_n", publish_top_n)))
     output_cleanup_max_calls = max(0, int(cfg.get("output_cleanup_max_calls", 0)))
-    output_cleanup_model = str(cfg.get("output_cleanup_model", "openai/gpt-4.1-mini"))
+    output_cleanup_model = chat_model(cfg, "output_cleanup_model")
     output_cleanup_article_max_chars = int(cfg.get("output_cleanup_article_max_chars", 5000))
     output_cleanup_prompt_hash = _prompt_bundle_hash(OUTPUT_CLEANUP_PROMPT_PATHS)
     article_fetch_timeout_sec = int(cfg.get("article_fetch_timeout_sec", cfg.get("request_timeout_sec", 25)))

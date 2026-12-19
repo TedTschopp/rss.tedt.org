@@ -1,0 +1,48 @@
+{
+  "source_commit": "b47b23dda4512676162dfff236384d2060d0b969",
+  "source_log": "derived/llm_call_log.jsonl",
+  "window_utc": [
+    "2026-12-18T20:28:58.809328Z",
+    "2026-12-18T20:40:39.068253Z"
+  ],
+  "historical_measurements": {
+    "ai_relevance": {
+      "successful_calls": 74,
+      "latency_ms_sum": 230168,
+      "latency_ms_median": 2844.5,
+      "prompt_tokens": 166441,
+      "cached_prompt_tokens": 0,
+      "completion_tokens": 10639,
+      "recorded_retries": 0
+    },
+    "importance": {
+      "successful_calls": 60,
+      "latency_ms_sum": 308605,
+      "latency_ms_median": 5263.5,
+      "prompt_tokens": 477466,
+      "cached_prompt_tokens": 350720,
+      "completion_tokens": 21141,
+      "recorded_retries": 4
+    },
+    "output_cleanup": {
+      "successful_calls": 20,
+      "latency_ms_sum": 66915,
+      "latency_ms_median": 3491.5,
+      "prompt_tokens": 89084,
+      "cached_prompt_tokens": 34560,
+      "completion_tokens": 3443,
+      "recorded_retries": 0
+    }
+  },
+  "luna_same_token_projections_usd": {
+    "same_cache_hits_no_cache_write_premium": 0.056235400000000005,
+    "all_input_uncached_no_cache_write_premium": 0.09091060000000001,
+    "all_input_charged_as_30m_cache_writes": 0.109235375
+  },
+  "limitations": [
+    "These are historical GPT-4.1 mini measurements, not Luna measurements.",
+    "Projections reuse historical token counts; Luna token counts and cache behavior may differ.",
+    "Retry and failed-request usage is not fully recorded; this is not a billing total or cost per successful task.",
+    "No live calls were made: no approved personal test credentials were accessible."
+  ]
+}

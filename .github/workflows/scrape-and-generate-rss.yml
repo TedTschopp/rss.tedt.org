@@ -120,7 +120,7 @@ jobs:
         PIPELINE_LLM_CHAT_MAX_CALLS: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill && inputs.backfill_batch_size || (github.event_name == 'schedule' && github.event.schedule != '30 3 * * *' && '10' || '25') }}
         PIPELINE_LLM_WORKERS: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill && '8' || '1' }}
         PIPELINE_PUBLISH_TOP_N: ${{ github.event_name == 'workflow_dispatch' && inputs.backfill && '10000' || (github.event_name == 'schedule' && github.event.schedule != '30 3 * * *' && '80' || '200') }}
-        PIPELINE_IMPORTANCE_MODEL: 'openai/gpt-4.1-mini'
+        PIPELINE_IMPORTANCE_MODEL: 'openai/gpt-6-luna'
         PIPELINE_GITHUB_MODELS_COPILOT_PLAN: 'copilot_enterprise'
         PIPELINE_GITHUB_MODELS_DAILY_BUDGET_ENABLED: 'true'
         PIPELINE_GITHUB_MODELS_DAILY_REQUEST_CAP: '12'

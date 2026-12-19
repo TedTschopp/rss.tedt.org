@@ -117,6 +117,8 @@ Enabled aggregated feeds: `/aggregated_ea.xml` and `/aggregated_broad_ai_news.xm
 
 ## Documentation
 
+- [January 2027 OpenAI migration and verification](Docs/operations/openai-2027-retirement.md).
+
 - Documentation home: [Docs/README.md](Docs/README.md).
 - GitHub Actions pipeline overview: [Docs/operations/github-actions-pipeline.md](Docs/operations/github-actions-pipeline.md).
 - Pipeline extension guide: [Docs/operations/github-actions-extension-guide.md](Docs/operations/github-actions-extension-guide.md).
