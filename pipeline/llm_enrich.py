@@ -6,6 +6,7 @@ import os
 from threading import Lock
 from typing import Any, cast
 
+from .chat_models import chat_model
 from .constants import DEFAULT_PIPELINE_CONFIG
 from .embedding_codec import decode_embedding
 from .github_models_limits import (
@@ -101,7 +102,7 @@ def enrich_stories(
     rate_limit_cooldown_max_sec = float(cfg.get("llm_429_cooldown_max_sec", 300.0))
     fail_fast_auth = str(cfg.get("github_models_fail_fast_auth", True)).strip().lower() not in {"0", "false", "no", "off"}
     embed_model = str(cfg.get("embedding_model", "openai/text-embedding-3-small"))
-    summary_model = str(cfg.get("summary_model", "openai/gpt-4.1-mini"))
+    summary_model = chat_model(cfg, "summary_model")
     call_rows: list[dict[str, Any]] = []
     rate_limit_states: dict[str, dict[str, Any]] = seed_model_daily_states_from_call_log(llm_call_log_path)
     global_daily_max_calls = llm_global_daily_request_cap(cfg)

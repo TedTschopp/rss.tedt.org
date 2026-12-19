@@ -5,6 +5,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+from pipeline.chat_models import chat_model
 from pipeline.constants import DEFAULT_PIPELINE_CONFIG
 from pipeline.llm_client import GitHubModelsClient
 from pipeline.publish import publish_outputs
@@ -325,9 +326,9 @@ class ImportanceGradingContractTests(unittest.TestCase):
                             },
                         )
 
-        expected_model = DEFAULT_PIPELINE_CONFIG["importance_model"]
+        expected_model = chat_model(DEFAULT_PIPELINE_CONFIG, "importance_model")
         self.assertEqual(FakeImportanceClient.seen_model, expected_model)
-        self.assertEqual(FakeImportanceClient.seen_relevance_model, DEFAULT_PIPELINE_CONFIG["ai_relevance_model"])
+        self.assertEqual(FakeImportanceClient.seen_relevance_model, chat_model(DEFAULT_PIPELINE_CONFIG, "ai_relevance_model"))
         self.assertEqual(FakeImportanceClient.seen_article, "Fetched article markdown")
         self.assertEqual(payload["items"][0]["importance"]["model"], expected_model)
 
