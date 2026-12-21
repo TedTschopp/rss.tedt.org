@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://cjudd.github.io/ai-software-delivery-toc/": {
+      "fetched_at": "2026-12-21T17:45:47.149863Z",
+      "markdown": "## Select a scenario\n\nBaseline\n\nSmallest effective capacity or demand\n\nUnrestricted push\n\n## Delivery value stream and stage capacities\n\nAdjust gross capacity (comparable items/week). Values below reflect effective capacity after any extra review effort.\n\n## Flow policy and quality cost\n\n## Queue growth\n\nWaiting work immediately before each activity. Deferred demand stays outside the admitted flow.\n\n## Try these experiments\n\n- Start at baseline. Predict throughput when coding capacity triples (6 to 18), then choose AI coding.\n\n- Improve review and verification in sequence. Explain which stage becomes the constraint and why.\n\n- With AI coding selected, increase extra review effort to 50%. Compare the result with baseline.\n\n- Enable paced admission. Where did the waiting work go? Does the output change?\n\n- Reduce demand below all capacities. Can more automation increase delivered output?\n\nAll numbers are illustrative, not empirical AI productivity estimates. The model assumes stable capacities, comparable items, purely serial processing, zero initial queues and same-week transfers. Each stage processes at most its effective capacity. Extra review effort reduces review capacity to floor(gross capacity / (1 + extra effort)). It approximates verification burden, not a full rework loop. Output is min(demand, effective stage capacities). Under push, all demand is admitted into discovery; under paced policy, admitted demand is capped at sustainable output. Internal queue growth is computed from upstream arrivals minus stage departures. The model omits variability, resource sharing, batch sizes, time delays, defects, blocking, and dependencies. Throughput is only a proxy for potential value. Real customer benefits require outcome validation."
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/12/cjudd.github.io"
+}
