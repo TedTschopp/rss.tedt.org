@@ -1,60 +1,60 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-23T05:18:12.685290Z",
+  "timestamp": "2026-12-23T11:03:50.910454Z",
   "sources_configured": 95,
   "fetch_attempts": 95,
-  "raw_items": 5341,
-  "items": 5341,
-  "stories": 5281,
-  "clusters": 5250,
-  "api_items": 80,
+  "raw_items": 6239,
+  "items": 6239,
+  "stories": 5060,
+  "clusters": 5029,
+  "api_items": 200,
   "backfill_mode": false,
   "llm_status": {
     "status": "ok",
-    "calls": 181,
-    "ok": 181,
+    "calls": 460,
+    "ok": 460,
     "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 76,
-      "importance": 74,
-      "output_cleanup": 20
+      "ai_relevance": 195,
+      "importance": 189,
+      "output_cleanup": 50
     },
     "stages": {
       "enrichment": {
         "status": "ok",
-        "calls": 11,
-        "ok": 11,
+        "calls": 26,
+        "ok": 26,
         "errors": 0,
         "skipped": 0,
         "backlog": {
           "embeddings": {
-            "before": 20,
+            "before": 50,
             "remaining": 0
           },
           "summaries": {
-            "before": 20,
-            "remaining": 10
+            "before": 50,
+            "remaining": 25
           }
         }
       },
       "publish": {
         "status": "ok",
-        "calls": 170,
-        "ok": 170,
+        "calls": 434,
+        "ok": 434,
         "errors": 0,
         "skipped": 0,
         "by_kind": {
-          "ai_relevance": 76,
-          "importance": 74,
-          "output_cleanup": 20
+          "ai_relevance": 195,
+          "importance": 189,
+          "output_cleanup": 50
         },
         "by_model": {
-          "openai/gpt-6-luna": 170
+          "openai/gpt-6-luna": 434
         },
         "backlog": {
           "ai_relevance": {
-            "before": 76,
+            "before": 195,
             "remaining": 0
           },
           "importance": {
@@ -62,7 +62,7 @@
             "remaining": 0
           },
           "output_cleanup": {
-            "before": 20,
+            "before": 50,
             "remaining": 0
           }
         },
@@ -71,15 +71,15 @@
     },
     "backlog": {
       "embeddings": {
-        "before": 20,
+        "before": 50,
         "remaining": 0
       },
       "summaries": {
-        "before": 20,
-        "remaining": 10
+        "before": 50,
+        "remaining": 25
       },
       "ai_relevance": {
-        "before": 76,
+        "before": 195,
         "remaining": 0
       },
       "importance": {
@@ -87,46 +87,46 @@
         "remaining": 0
       },
       "output_cleanup": {
-        "before": 20,
+        "before": 50,
         "remaining": 0
       }
     },
-    "backlog_remaining": 10
+    "backlog_remaining": 25
   },
   "llm_enrichment_status": {
     "status": "ok",
-    "calls": 11,
-    "ok": 11,
+    "calls": 26,
+    "ok": 26,
     "errors": 0,
     "skipped": 0,
     "backlog": {
       "embeddings": {
-        "before": 20,
+        "before": 50,
         "remaining": 0
       },
       "summaries": {
-        "before": 20,
-        "remaining": 10
+        "before": 50,
+        "remaining": 25
       }
     }
   },
   "llm_publish_status": {
     "status": "ok",
-    "calls": 170,
-    "ok": 170,
+    "calls": 434,
+    "ok": 434,
     "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 76,
-      "importance": 74,
-      "output_cleanup": 20
+      "ai_relevance": 195,
+      "importance": 189,
+      "output_cleanup": 50
     },
     "by_model": {
-      "openai/gpt-6-luna": 170
+      "openai/gpt-6-luna": 434
     },
     "backlog": {
       "ai_relevance": {
-        "before": 76,
+        "before": 195,
         "remaining": 0
       },
       "importance": {
@@ -134,22 +134,22 @@
         "remaining": 0
       },
       "output_cleanup": {
-        "before": 20,
+        "before": 50,
         "remaining": 0
       }
     },
     "backlog_remaining": 0
   },
   "stage_timings_sec": {
-    "load_sources_and_state": 0.0258,
-    "ingestion": 27.293,
-    "normalize": 0.1674,
-    "dedupe": 0.1045,
-    "llm_enrich": 19.7368,
-    "cluster": 0.1964,
-    "score": 0.0318,
-    "write_intermediate_outputs": 0.4876,
-    "publish": 411.3363,
-    "persist_llm_cache": 0.1884
+    "load_sources_and_state": 0.0295,
+    "ingestion": 27.3874,
+    "normalize": 0.234,
+    "dedupe": 0.1399,
+    "llm_enrich": 45.6871,
+    "cluster": 0.244,
+    "score": 0.0418,
+    "write_intermediate_outputs": 0.7737,
+    "publish": 1023.1676,
+    "persist_llm_cache": 0.2941
   }
 }
