@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-25T15:42:39.731473Z",
+  "timestamp": "2026-12-25T21:18:48.703509Z",
   "sources_configured": 95,
   "fetch_attempts": 95,
-  "raw_items": 4389,
-  "items": 4389,
-  "stories": 4334,
-  "clusters": 4302,
+  "raw_items": 3840,
+  "items": 3840,
+  "stories": 3806,
+  "clusters": 3775,
   "api_items": 80,
   "backfill_mode": false,
   "llm_status": {
     "status": "ok",
-    "calls": 174,
-    "ok": 174,
+    "calls": 107,
+    "ok": 107,
     "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 80,
-      "importance": 63,
+      "ai_relevance": 46,
+      "importance": 30,
       "output_cleanup": 20
     },
     "stages": {
@@ -29,32 +29,32 @@
         "skipped": 0,
         "backlog": {
           "embeddings": {
-            "before": 20,
+            "before": 19,
             "remaining": 0
           },
           "summaries": {
-            "before": 20,
-            "remaining": 10
+            "before": 19,
+            "remaining": 9
           }
         }
       },
       "publish": {
         "status": "ok",
-        "calls": 163,
-        "ok": 163,
+        "calls": 96,
+        "ok": 96,
         "errors": 0,
         "skipped": 0,
         "by_kind": {
-          "ai_relevance": 80,
-          "importance": 63,
+          "ai_relevance": 46,
+          "importance": 30,
           "output_cleanup": 20
         },
         "by_model": {
-          "openai/gpt-6-luna": 163
+          "openai/gpt-6-luna": 96
         },
         "backlog": {
           "ai_relevance": {
-            "before": 80,
+            "before": 46,
             "remaining": 0
           },
           "importance": {
@@ -71,15 +71,15 @@
     },
     "backlog": {
       "embeddings": {
-        "before": 20,
+        "before": 19,
         "remaining": 0
       },
       "summaries": {
-        "before": 20,
-        "remaining": 10
+        "before": 19,
+        "remaining": 9
       },
       "ai_relevance": {
-        "before": 80,
+        "before": 46,
         "remaining": 0
       },
       "importance": {
@@ -91,7 +91,7 @@
         "remaining": 0
       }
     },
-    "backlog_remaining": 10
+    "backlog_remaining": 9
   },
   "llm_enrichment_status": {
     "status": "ok",
@@ -101,32 +101,32 @@
     "skipped": 0,
     "backlog": {
       "embeddings": {
-        "before": 20,
+        "before": 19,
         "remaining": 0
       },
       "summaries": {
-        "before": 20,
-        "remaining": 10
+        "before": 19,
+        "remaining": 9
       }
     }
   },
   "llm_publish_status": {
     "status": "ok",
-    "calls": 163,
-    "ok": 163,
+    "calls": 96,
+    "ok": 96,
     "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 80,
-      "importance": 63,
+      "ai_relevance": 46,
+      "importance": 30,
       "output_cleanup": 20
     },
     "by_model": {
-      "openai/gpt-6-luna": 163
+      "openai/gpt-6-luna": 96
     },
     "backlog": {
       "ai_relevance": {
-        "before": 80,
+        "before": 46,
         "remaining": 0
       },
       "importance": {
@@ -141,15 +141,15 @@
     "backlog_remaining": 0
   },
   "stage_timings_sec": {
-    "load_sources_and_state": 0.0255,
-    "ingestion": 26.7234,
-    "normalize": 0.1235,
-    "dedupe": 0.0863,
-    "llm_enrich": 16.8989,
-    "cluster": 0.1989,
-    "score": 0.0277,
-    "write_intermediate_outputs": 0.406,
-    "publish": 386.3842,
-    "persist_llm_cache": 0.1887
+    "load_sources_and_state": 0.045,
+    "ingestion": 27.6096,
+    "normalize": 0.1649,
+    "dedupe": 0.1083,
+    "llm_enrich": 16.1491,
+    "cluster": 0.2815,
+    "score": 0.0361,
+    "write_intermediate_outputs": 0.5051,
+    "publish": 214.888,
+    "persist_llm_cache": 0.268
   }
 }
