@@ -1,23 +1,23 @@
 {
   "schema_version": "1.0.0",
-  "timestamp": "2026-12-24T21:13:10.183181Z",
+  "timestamp": "2026-12-25T05:09:06.824847Z",
   "sources_configured": 95,
   "fetch_attempts": 95,
-  "raw_items": 5796,
-  "items": 5796,
-  "stories": 5082,
-  "clusters": 5051,
+  "raw_items": 4914,
+  "items": 4914,
+  "stories": 4733,
+  "clusters": 4702,
   "api_items": 80,
   "backfill_mode": false,
   "llm_status": {
     "status": "ok",
-    "calls": 82,
-    "ok": 82,
+    "calls": 162,
+    "ok": 162,
     "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 31,
-      "importance": 20,
+      "ai_relevance": 70,
+      "importance": 61,
       "output_cleanup": 20
     },
     "stages": {
@@ -40,21 +40,21 @@
       },
       "publish": {
         "status": "ok",
-        "calls": 71,
-        "ok": 71,
+        "calls": 151,
+        "ok": 151,
         "errors": 0,
         "skipped": 0,
         "by_kind": {
-          "ai_relevance": 31,
-          "importance": 20,
+          "ai_relevance": 70,
+          "importance": 61,
           "output_cleanup": 20
         },
         "by_model": {
-          "openai/gpt-6-luna": 71
+          "openai/gpt-6-luna": 151
         },
         "backlog": {
           "ai_relevance": {
-            "before": 31,
+            "before": 70,
             "remaining": 0
           },
           "importance": {
@@ -79,7 +79,7 @@
         "remaining": 10
       },
       "ai_relevance": {
-        "before": 31,
+        "before": 70,
         "remaining": 0
       },
       "importance": {
@@ -112,21 +112,21 @@
   },
   "llm_publish_status": {
     "status": "ok",
-    "calls": 71,
-    "ok": 71,
+    "calls": 151,
+    "ok": 151,
     "errors": 0,
     "skipped": 0,
     "by_kind": {
-      "ai_relevance": 31,
-      "importance": 20,
+      "ai_relevance": 70,
+      "importance": 61,
       "output_cleanup": 20
     },
     "by_model": {
-      "openai/gpt-6-luna": 71
+      "openai/gpt-6-luna": 151
     },
     "backlog": {
       "ai_relevance": {
-        "before": 31,
+        "before": 70,
         "remaining": 0
       },
       "importance": {
@@ -141,15 +141,15 @@
     "backlog_remaining": 0
   },
   "stage_timings_sec": {
-    "load_sources_and_state": 0.0262,
-    "ingestion": 26.6325,
-    "normalize": 0.1833,
-    "dedupe": 0.1087,
-    "llm_enrich": 15.0996,
-    "cluster": 0.2178,
-    "score": 0.0333,
-    "write_intermediate_outputs": 0.5117,
-    "publish": 146.3519,
-    "persist_llm_cache": 0.1988
+    "load_sources_and_state": 0.0438,
+    "ingestion": 27.1377,
+    "normalize": 0.2305,
+    "dedupe": 0.1478,
+    "llm_enrich": 22.3522,
+    "cluster": 0.292,
+    "score": 0.0454,
+    "write_intermediate_outputs": 0.6449,
+    "publish": 364.9975,
+    "persist_llm_cache": 0.2895
   }
 }
