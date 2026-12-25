@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://sidelch.pages.dev/custom-ai-ide-based-on-herdr": {
+      "fetched_at": "2026-12-25T15:36:14.553112Z",
+      "markdown": "The age of custom software and workflows is here, and so is my experimentation spirit.\n\nThe core idea is to have some easy interface where you can manage terminal panes, agents and terminal apps, and never lose track of where you started, what you started, and its status. Even better if it can organize itself!\n\n## Starting in the home directory\n\nInitially, you are greeted with an empty Herdr. First thing we see - simple layout, colors and theme \"inspired\" by IntelliJ's High Contrast theme.\n\nPressing CMD + T spawns a new terminal tab in the ~ directory. I like it that way for 2 reasons:\n\n- It's natural for the agents to start there, since it's the place where their memories are located ( .claude or .codex ).\n\n- I use zoxide instead of cd , so I can just type z Des and it'll jump me straight to my Desktop!\n\nNavigating to different places on the file system automatically organizes the panes in a tree-like structure. Under the hood, we call an LLM to do the organization for us.\n\n## Automatic names on agents\n\nWhen starting an agent, there's no need to name it - it gets named automatically (again via LLM) based on the context of the chat you're having.\n\n## New pane in the current working directory\n\nPressing CMD + SHIFT + T starts a new pane in the location where the current one is, i.e. in this case ~/projects/sd-blog/ .\n\n## Summaries and statuses\n\nIf you hover over some agent, you get a quick summary as well.\n\nAlso, the blue tick on the right means it's done and you saw it, like \"seen\" in messengers.\n\nHaving a circle means it's working.\n\nAnd the green dot means it's done and waiting for you to see it."
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/12/sidelch.pages.dev"
+}
