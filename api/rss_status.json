@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-26T10:47:35.888476+00:00",
+  "timestamp": "2026-12-26T14:55:03.232384+00:00",
   "feeds": {
     "ai_rss_feed.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 242,
-      "last_updated": "Sat, 26 Dec 2026 10:29:20 +0000",
+      "last_updated": "Sat, 26 Dec 2026 14:44:05 +0000",
       "size_bytes": 206303,
       "errors": []
     },
@@ -13,7 +13,7 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 4012,
-      "last_updated": "Sat, 26 Dec 2026 10:29:20 +0000",
+      "last_updated": "Sat, 26 Dec 2026 14:44:05 +0000",
       "size_bytes": 2908257,
       "errors": []
     },
@@ -21,7 +21,7 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 6,
-      "last_updated": "Sat, 26 Dec 2026 10:29:44 +0000",
+      "last_updated": "Sat, 26 Dec 2026 14:44:32 +0000",
       "size_bytes": 6030,
       "errors": []
     },
@@ -29,7 +29,7 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 168,
-      "last_updated": "Sat, 26 Dec 2026 10:29:44 +0000",
+      "last_updated": "Sat, 26 Dec 2026 14:44:32 +0000",
       "size_bytes": 201371,
       "errors": []
     },
@@ -37,15 +37,15 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 200,
-      "last_updated": "Sat, 26 Dec 2026 10:34:18 +0000",
-      "size_bytes": 360348,
+      "last_updated": "Sat, 26 Dec 2026 14:49:17 +0000",
+      "size_bytes": 397021,
       "errors": []
     },
     "aggregated_broad_ai_news_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 1170,
-      "last_updated": "Sat, 26 Dec 2026 10:34:19 +0000",
+      "last_updated": "Sat, 26 Dec 2026 14:49:17 +0000",
       "size_bytes": 667523,
       "errors": []
     }
@@ -65,7 +65,7 @@
       "total_sources": 77,
       "attempted": 57,
       "skipped": 20,
-      "with_items": 44,
+      "with_items": 49,
       "failures": 1,
       "recovered": 0,
       "failure_rate": 1.75
@@ -75,7 +75,7 @@
     {
       "feed": "aggregated_broad_ai_news.xml",
       "url": "https://www.nature.com/subjects/machine-learning.rss",
-      "consecutive_failures": 4,
+      "consecutive_failures": 5,
       "last_status": "exception",
       "last_error_excerpt": "http 503"
     }
@@ -87,56 +87,56 @@
     "pipeline_report_exists": true,
     "errors": [],
     "counts": {
-      "api_items": 200,
-      "stories": 3752,
-      "clusters": 3720
+      "api_items": 80,
+      "stories": 4051,
+      "clusters": 4018
     },
     "llm_status": {
       "status": "ok",
-      "calls": 334,
-      "ok": 334,
+      "calls": 136,
+      "ok": 136,
       "errors": 0,
       "skipped": 0,
       "by_kind": {
-        "ai_relevance": 146,
-        "importance": 112,
-        "output_cleanup": 50
+        "ai_relevance": 66,
+        "importance": 39,
+        "output_cleanup": 20
       },
       "stages": {
         "enrichment": {
           "status": "ok",
-          "calls": 26,
-          "ok": 26,
+          "calls": 11,
+          "ok": 11,
           "errors": 0,
           "skipped": 0,
           "backlog": {
             "embeddings": {
-              "before": 50,
+              "before": 20,
               "remaining": 0
             },
             "summaries": {
-              "before": 50,
-              "remaining": 25
+              "before": 20,
+              "remaining": 10
             }
           }
         },
         "publish": {
           "status": "ok",
-          "calls": 308,
-          "ok": 308,
+          "calls": 125,
+          "ok": 125,
           "errors": 0,
           "skipped": 0,
           "by_kind": {
-            "ai_relevance": 146,
-            "importance": 112,
-            "output_cleanup": 50
+            "ai_relevance": 66,
+            "importance": 39,
+            "output_cleanup": 20
           },
           "by_model": {
-            "openai/gpt-6-luna": 308
+            "openai/gpt-6-luna": 125
           },
           "backlog": {
             "ai_relevance": {
-              "before": 146,
+              "before": 66,
               "remaining": 0
             },
             "importance": {
@@ -144,7 +144,7 @@
               "remaining": 0
             },
             "output_cleanup": {
-              "before": 50,
+              "before": 20,
               "remaining": 0
             }
           },
@@ -153,15 +153,15 @@
       },
       "backlog": {
         "embeddings": {
-          "before": 50,
+          "before": 20,
           "remaining": 0
         },
         "summaries": {
-          "before": 50,
-          "remaining": 25
+          "before": 20,
+          "remaining": 10
         },
         "ai_relevance": {
-          "before": 146,
+          "before": 66,
           "remaining": 0
         },
         "importance": {
@@ -169,15 +169,15 @@
           "remaining": 0
         },
         "output_cleanup": {
-          "before": 50,
+          "before": 20,
           "remaining": 0
         }
       },
-      "backlog_remaining": 25
+      "backlog_remaining": 10
     }
   },
   "gai_source_health": {
-    "timestamp": "2026-12-26T10:29:20.545717+00:00",
+    "timestamp": "2026-12-26T14:44:05.528973+00:00",
     "status": "ratings",
     "ratings_url": "https://gaiinsights.com/ratings",
     "briefing_url": "https://gaiinsights.com/articles",
