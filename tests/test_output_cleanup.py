@@ -7,7 +7,7 @@ from unittest.mock import patch
 from xml.etree import ElementTree as ET
 
 from pipeline.llm_client import GitHubModelsClient
-from pipeline.publish import publish_outputs
+from pipeline.publish import publish_outputs, _without_chat_framing
 
 
 class FakeResponse:
@@ -135,6 +135,80 @@ class OutputCleanupTests(unittest.TestCase):
             "alternate_links": [],
             "cluster_id": f"cluster-{story_id}",
         }
+
+    def test_chat_framing_suffix_does_not_strip_legitimate_content(self):
+        clean = [
+            "研究者は Lean で証明した。 참여 assistant",
+            "The code uses cout_final,2,{ in an example.",
+            "Set x = {1, 2}; return x.",
+            "The article quotes \"} катышassistant cout_final,2,{\" as an example.",
+            "The theorem has proof {x}.",
+        ]
+        for text in clean:
+            self.assertEqual(_without_chat_framing(text), text)
+        self.assertEqual(
+            _without_chat_framing("Verified summary.} катышassistant cout_final,2,{"),
+            "Verified summary.",
+        )
+
+    def test_bad_cleanup_cache_is_repaired_without_calls_and_regenerated(self):
+        suffix = "} катышassistant cout_final,2,{"
+        cfg = {
+            "publish_top_n": 1,
+            "output_cleanup_top_n": 1,
+            "output_cleanup_model": "test-cleanup-model",
+            "importance_backfill_days": 0,
+            "llm_rate_limit_requests_per_window": 0,
+            "llm_rate_limit_min_interval_sec": 0.0,
+            "ai_keywords": ["openai"],
+            "article_cache_enabled": False,
+        }
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"GH_MODELS_TOKEN": "test-token"}), patch(
+            "pipeline.publish.GitHubModelsClient", FakeOutputCleanupClient
+        ), patch("pipeline.publish._fetch_article_with_url", return_value=("https://example.com/story", "")):
+            api_path = str(Path(directory) / "feed.json")
+            feed_path = Path(directory) / "top"
+            def run(cache, config=cfg):
+                return publish_outputs([self._story("story")], api_path, str(feed_path), llm_cache=cache, config=config)
+
+            _, cache = run({})
+            saved = cache["story"]["output_cleanup"]
+            clean_description = saved["description"]
+            saved["description"] += suffix
+            payload, cache = run(cache, {**cfg, "output_cleanup_enabled": False})
+            self.assertEqual(FakeOutputCleanupClient.cleanup_calls, 1)
+            self.assertEqual(payload["items"][0]["summary"], clean_description)
+            self.assertEqual(payload["items"][0]["outputCleanup"]["description"], clean_description)
+            self.assertEqual(payload["items"][0]["title"], saved["title"])
+            self.assertTrue(cache["story"]["output_cleanup"]["description"].endswith(suffix))
+            self.assertEqual(json.loads(feed_path.with_suffix(".json").read_text())["items"][0]["content_text"], clean_description)
+            self.assertNotIn("cout_final", feed_path.with_suffix(".xml").read_text())
+            self.assertEqual(json.loads(feed_path.with_suffix(".json").read_text())["items"][0]["id"], "story")
+            payload, cache = run(cache)
+            self.assertEqual(FakeOutputCleanupClient.cleanup_calls, 2)
+            self.assertEqual(cache["story"]["output_cleanup"]["description"], clean_description)
+
+    def test_fresh_bad_cleanup_does_not_enter_cache_or_feed(self):
+        cfg = {
+            "publish_top_n": 1, "output_cleanup_top_n": 1,
+            "output_cleanup_model": "test-cleanup-model",
+            "importance_backfill_days": 0,
+            "llm_rate_limit_requests_per_window": 0,
+            "llm_rate_limit_min_interval_sec": 0.0,
+            "ai_keywords": ["openai"], "article_cache_enabled": False,
+        }
+        with tempfile.TemporaryDirectory() as directory, patch.dict(os.environ, {"GH_MODELS_TOKEN": "test-token"}), patch(
+            "pipeline.publish.GitHubModelsClient", FakeOutputCleanupClient
+        ), patch("pipeline.publish._fetch_article_with_url", return_value=("https://example.com/story", "")), patch.object(
+            FakeOutputCleanupClient, "rewrite_output_cleanup",
+            return_value={"title": "Rewritten", "description": "Summary.} катышassistant cout_final,2,{"}
+        ):
+            feed_path = Path(directory) / "top"
+            story = self._story("story")
+            payload, cache = publish_outputs([story], str(Path(directory)/"feed.json"), str(feed_path), llm_cache={}, config=cfg)
+            self.assertNotIn("output_cleanup", cache.get("story", {}))
+            self.assertEqual(payload["items"][0]["summary"], story["summary"])
+            self.assertNotIn("cout_final", feed_path.with_suffix(".json").read_text())
 
     def test_title_rewrite_includes_standard_headline_instructions(self):
         with tempfile.TemporaryDirectory() as temp_dir:

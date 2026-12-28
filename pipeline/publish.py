@@ -200,14 +200,28 @@ def _is_ai_story(story: dict[str, Any], ai_keywords: list[str]) -> bool:
     return keyword_match(haystack)
 
 
+# A provider can return schema-valid JSON containing leaked chat framing inside
+# a string. Match the observed terminal protocol fragment, not ordinary words,
+# code braces, Unicode, or a quoted discussion of the protocol.
+_CHAT_FRAMING_SUFFIX = re.compile('\\}\\s*(?:катыш)?assistant\\s+cout_final\\s*,\\s*\\d+\\s*,\\s*\\{\\s*$')
+
+
+def _without_chat_framing(text: str) -> str:
+    return _CHAT_FRAMING_SUFFIX.sub("", text)
+
+
+def _has_chat_framing(cleanup: dict[str, Any]) -> bool:
+    return any(_CHAT_FRAMING_SUFFIX.search(str(cleanup.get(key) or "")) for key in ("title", "description"))
+
+
 def _story_title(story: dict[str, Any]) -> str:
     output_cleanup = story.get("output_cleanup")
     if isinstance(output_cleanup, dict):
         cleanup_map = cast(dict[str, Any], output_cleanup)
-        title = str(cleanup_map.get("title") or "").strip()
+        title = _without_chat_framing(str(cleanup_map.get("title") or "").strip())
         if title:
             return title
-    return str(story.get("title") or "")
+    return _without_chat_framing(str(story.get("title") or ""))
 
 
 def _story_title_with_importance_tags(story: dict[str, Any]) -> str:
@@ -226,15 +240,15 @@ def _story_base_summary(story: dict[str, Any]) -> str:
         llm_map = cast(dict[str, Any], llm)
         llm_summary = llm_map.get("summary")
         if llm_summary:
-            return str(llm_summary)
-    return str(story.get("summary") or "")
+            return _without_chat_framing(str(llm_summary)) or _without_chat_framing(str(story.get("summary") or ""))
+    return _without_chat_framing(str(story.get("summary") or ""))
 
 
 def _story_summary(story: dict[str, Any]) -> str:
     output_cleanup = story.get("output_cleanup")
     if isinstance(output_cleanup, dict):
         cleanup_map = cast(dict[str, Any], output_cleanup)
-        description = str(cleanup_map.get("description") or "").strip()
+        description = _without_chat_framing(str(cleanup_map.get("description") or "").strip())
         if description:
             return description
     return _story_base_summary(story)
@@ -326,7 +340,7 @@ def _cached_output_cleanup(cache_entry: dict[str, Any], context_hash: str) -> di
     cleanup_map = cast(dict[str, Any], output_cleanup)
     if cleanup_map.get("context_hash") != context_hash:
         return None
-    if not cleanup_map.get("title") or not cleanup_map.get("description"):
+    if not cleanup_map.get("title") or not cleanup_map.get("description") or _has_chat_framing(cleanup_map):
         return None
     return cleanup_map
 
@@ -941,6 +955,23 @@ def _publish_outputs(
             _apply_output_cleanup(story, cached_cleanup)
             return
 
+        # Keep a narrowly repaired, same-context cached result for this run if
+        # regeneration is disabled, capped, or fails. Leave the original cache
+        # invalid so a future eligible run can regenerate just this item.
+        old_cleanup = cache_entry.get("output_cleanup")
+        if (
+            isinstance(old_cleanup, dict)
+            and old_cleanup.get("context_hash") == cleanup_context_hash
+            and _has_chat_framing(old_cleanup)
+        ):
+            repaired = {
+                **old_cleanup,
+                "title": _without_chat_framing(str(old_cleanup.get("title") or "")),
+                "description": _without_chat_framing(str(old_cleanup.get("description") or "")),
+            }
+            if repaired["title"] and repaired["description"]:
+                _apply_output_cleanup(story, repaired)
+
         if not output_cleanup_enabled or client is None or _model_calls_stopped():
             return
 
@@ -953,6 +984,8 @@ def _publish_outputs(
             )
             rewritten_title = str(cleanup_result.get("title") or title_text).strip() or title_text
             rewritten_description = str(cleanup_result.get("description") or summary_text).strip() or summary_text
+            if _has_chat_framing({"title": rewritten_title, "description": rewritten_description}):
+                raise ValueError("Output cleanup contains terminal chat framing")
             _append_call_row(
                 {
                     "ts": to_iso(datetime.now(timezone.utc)),
@@ -1010,6 +1043,17 @@ def _publish_outputs(
 
     if article_cache_enabled and article_cache_updated and isinstance(article_cache, dict):
         write_json(article_cache_path, article_cache)
+
+    # Sanitize the exposed cleanup metadata too, including stories outside the
+    # configured cleanup budget. Never mutate the cached payload in place.
+    for story in top_stories:
+        cleanup = story.get("output_cleanup")
+        if isinstance(cleanup, dict) and _has_chat_framing(cleanup):
+            _apply_output_cleanup(story, {
+                **cleanup,
+                "title": _without_chat_framing(str(cleanup.get("title") or "")),
+                "description": _without_chat_framing(str(cleanup.get("description") or "")),
+            })
 
     payload: dict[str, Any] = {
         "schema_version": cfg.get("schema_version", "1.0.0"),
