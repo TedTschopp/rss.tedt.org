@@ -1,6 +1,6 @@
 # Aggregated Feed Health Report: aggregated_ea.xml
 
-Generated: 2026-12-28T12:08:27.097863+00:00 UTC
+Generated: 2026-12-28T18:41:20.790827+00:00 UTC
 
 - Total sources: 7
 - Attempted: 6  Skipped: 1  Failures: 0  With Items: 3  Recovered: 0
@@ -10,10 +10,10 @@ Generated: 2026-12-28T12:08:27.097863+00:00 UTC
 
 | URL | Category | Status | Class | CF | Items | Last Status | Error Excerpt |
 |-----|----------|--------|-------|----|-------|-------------|---------------|
-| https://blog.opengroup.org/feed |  | empty | not_modified | 0 | 0 | 304 |  |
-| https://www.leanix.net/en/blog/rss.xml |  | ok | success | 0 | 8 | 200 |  |
-| https://www.architectureandgovernance.com/elevating-ea/feed/ |  | empty | not_modified | 0 | 0 | 304 |  |
 | https://feed.infoq.com/enterprise-architecture |  | ok | success | 0 | 1 | 200 |  |
-| https://bizzdesign.com/blog/feed |  | skipped | skipped | 5 | 0 | exception | not well-formed (invalid token): line 3, column 42 |
 | https://eapj.org/feed |  | empty | not_modified | 0 | 0 | 304 |  |
+| https://www.architectureandgovernance.com/elevating-ea/feed/ |  | empty | not_modified | 0 | 0 | 304 |  |
 | https://www.forrester.com/blogs/category/enterprise-architecture/feed/ |  | ok | success | 0 | 10 | 200 |  |
+| https://bizzdesign.com/blog/feed |  | skipped | skipped | 5 | 0 | exception | not well-formed (invalid token): line 3, column 42 |
+| https://www.leanix.net/en/blog/rss.xml |  | ok | success | 0 | 8 | 200 |  |
+| https://blog.opengroup.org/feed |  | empty | not_modified | 0 | 0 | 304 |  |
