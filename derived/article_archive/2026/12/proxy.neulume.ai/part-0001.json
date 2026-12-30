@@ -1,0 +1,10 @@
+{
+  "articles": {
+    "https://proxy.neulume.ai/en/guide/bandwidth-planner/": {
+      "fetched_at": "2026-12-30T11:11:41.353273Z",
+      "markdown": "# Proxy bandwidth calculator for website QA\n\nTwo QA suites can transfer the same amount each month yet put different loads on a shared connection. Count only the transfers that overlap on one connection.\n\n## 01 Define one transfer window\n\nFor a site you own or have permission to test, measure the transferred bytes for a complete test journey. Separate time spent waiting for user input or page animations from the transfer window.\n\n## 02 Convert the batch to a rate\n\nAt 2.5 MB per test, four simultaneous browsers transfer 10 MB. Multiply by eight to convert bytes to bits, then divide by ten seconds to get 8 Mbps. Adding 20% to the base rate gives a target of 9.6 Mbps. The margin is a planning input, not a service guarantee.\n\n## 03 Check volume and speed separately\n\nFor occasional runs, check total data first. For batches with a tight deadline, ask whether the speed limit is shared. Staggering regional tests can reduce the peak demand on one connection.\n\n## Will extra bandwidth guarantee faster page loads?\n\nNo. Time to first byte, round trips, rendering and scripts can still dominate. Compare transfer time with other waits before changing your plan."
+    }
+  },
+  "format": "rss-article-archive-v1",
+  "group": "2026/12/proxy.neulume.ai"
+}
