@@ -1,11 +1,11 @@
 {
-  "timestamp": "2026-12-31T05:37:05.447197+00:00",
+  "timestamp": "2026-12-31T11:49:51.682329+00:00",
   "feeds": {
     "ai_rss_feed.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 236,
-      "last_updated": "Thu, 31 Dec 2026 05:23:42 +0000",
+      "last_updated": "Thu, 31 Dec 2026 11:26:11 +0000",
       "size_bytes": 199307,
       "errors": []
     },
@@ -13,23 +13,23 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 4036,
-      "last_updated": "Thu, 31 Dec 2026 05:23:42 +0000",
+      "last_updated": "Thu, 31 Dec 2026 11:26:11 +0000",
       "size_bytes": 2930676,
       "errors": []
     },
     "aggregated_ea.xml": {
       "exists": true,
       "valid_xml": true,
-      "entry_count": 16,
-      "last_updated": "Thu, 31 Dec 2026 05:24:08 +0000",
-      "size_bytes": 11635,
+      "entry_count": 6,
+      "last_updated": "Thu, 31 Dec 2026 11:26:35 +0000",
+      "size_bytes": 6030,
       "errors": []
     },
     "aggregated_ea_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 168,
-      "last_updated": "Thu, 31 Dec 2026 05:24:08 +0000",
+      "last_updated": "Thu, 31 Dec 2026 11:26:35 +0000",
       "size_bytes": 201371,
       "errors": []
     },
@@ -37,15 +37,15 @@
       "exists": true,
       "valid_xml": true,
       "entry_count": 200,
-      "last_updated": "Thu, 31 Dec 2026 05:28:48 +0000",
-      "size_bytes": 399394,
+      "last_updated": "Thu, 31 Dec 2026 11:30:53 +0000",
+      "size_bytes": 332989,
       "errors": []
     },
     "aggregated_broad_ai_news_archive.xml": {
       "exists": true,
       "valid_xml": true,
       "entry_count": 1179,
-      "last_updated": "Thu, 31 Dec 2026 05:28:48 +0000",
+      "last_updated": "Thu, 31 Dec 2026 11:30:53 +0000",
       "size_bytes": 673348,
       "errors": []
     }
@@ -56,7 +56,7 @@
       "total_sources": 7,
       "attempted": 6,
       "skipped": 1,
-      "with_items": 4,
+      "with_items": 3,
       "failures": 0,
       "recovered": 0,
       "failure_rate": 0.0
@@ -65,7 +65,7 @@
       "total_sources": 77,
       "attempted": 56,
       "skipped": 21,
-      "with_items": 48,
+      "with_items": 47,
       "failures": 0,
       "recovered": 0,
       "failure_rate": 0.0
@@ -78,97 +78,97 @@
     "pipeline_report_exists": true,
     "errors": [],
     "counts": {
-      "api_items": 80,
-      "stories": 4565,
-      "clusters": 4527
+      "api_items": 200,
+      "stories": 4755,
+      "clusters": 4718
     },
     "llm_status": {
-      "status": "degraded",
-      "calls": 187,
-      "ok": 186,
-      "errors": 1,
+      "status": "ok",
+      "calls": 471,
+      "ok": 471,
+      "errors": 0,
       "skipped": 0,
       "by_kind": {
-        "ai_relevance": 79,
-        "importance": 77,
-        "output_cleanup": 20
+        "ai_relevance": 199,
+        "importance": 196,
+        "output_cleanup": 50
       },
       "stages": {
         "enrichment": {
           "status": "ok",
-          "calls": 11,
-          "ok": 11,
+          "calls": 26,
+          "ok": 26,
           "errors": 0,
           "skipped": 0,
           "backlog": {
             "embeddings": {
-              "before": 20,
+              "before": 50,
               "remaining": 0
             },
             "summaries": {
-              "before": 20,
-              "remaining": 10
+              "before": 50,
+              "remaining": 25
             }
           }
         },
         "publish": {
-          "status": "degraded",
-          "calls": 176,
-          "ok": 175,
-          "errors": 1,
+          "status": "ok",
+          "calls": 445,
+          "ok": 445,
+          "errors": 0,
           "skipped": 0,
           "by_kind": {
-            "ai_relevance": 79,
-            "importance": 77,
-            "output_cleanup": 20
+            "ai_relevance": 199,
+            "importance": 196,
+            "output_cleanup": 50
           },
           "by_model": {
-            "openai/gpt-6-luna": 176
+            "openai/gpt-6-luna": 445
           },
           "backlog": {
             "ai_relevance": {
-              "before": 79,
+              "before": 199,
               "remaining": 0
             },
             "importance": {
               "before": 0,
-              "remaining": 1
+              "remaining": 0
             },
             "output_cleanup": {
-              "before": 20,
+              "before": 50,
               "remaining": 0
             }
           },
-          "backlog_remaining": 1
+          "backlog_remaining": 0
         }
       },
       "backlog": {
         "embeddings": {
-          "before": 20,
+          "before": 50,
           "remaining": 0
         },
         "summaries": {
-          "before": 20,
-          "remaining": 10
+          "before": 50,
+          "remaining": 25
         },
         "ai_relevance": {
-          "before": 79,
+          "before": 199,
           "remaining": 0
         },
         "importance": {
           "before": 0,
-          "remaining": 1
+          "remaining": 0
         },
         "output_cleanup": {
-          "before": 20,
+          "before": 50,
           "remaining": 0
         }
       },
-      "backlog_remaining": 11
+      "backlog_remaining": 25
     }
   },
   "gai_source_health": {
-    "timestamp": "2026-12-31T05:23:42.132206+00:00",
+    "timestamp": "2026-12-31T11:26:11.643135+00:00",
     "status": "ratings",
     "ratings_url": "https://gaiinsights.com/ratings",
     "briefing_url": "https://gaiinsights.com/articles",
